@@ -1,0 +1,858 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Análise Dimensional e Semelhança — FT UFPel</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600&family=IBM+Plex+Sans:ital,wght@0,400;0,600;0,700;1,400&family=IBM+Plex+Serif:ital,wght@0,400;0,600;1,400&display=swap');
+
+  :root {
+    --bg: #0d1117;
+    --surface: #161b22;
+    --surface2: #1c2230;
+    --border: #2a3446;
+    --accent: #58a6ff;
+    --accent2: #f7931e;
+    --accent3: #3fb950;
+    --accent4: #bc8cff;
+    --text: #e6edf3;
+    --text-muted: #8b949e;
+    --text-dim: #6e7681;
+    --red: #f85149;
+    --yellow: #e3b341;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'IBM Plex Sans', sans-serif;
+    font-size: 16px;
+    line-height: 1.7;
+  }
+
+  /* ── TOPO ── */
+  header {
+    background: linear-gradient(135deg, #0d1117 0%, #1a2744 60%, #0d2137 100%);
+    border-bottom: 1px solid var(--border);
+    padding: 4rem 2rem 3rem;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+  header::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(ellipse 70% 60% at 50% 0%, rgba(88,166,255,0.12) 0%, transparent 70%);
+    pointer-events: none;
+  }
+  .header-eyebrow {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.75rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 1rem;
+  }
+  header h1 {
+    font-family: 'IBM Plex Serif', serif;
+    font-size: clamp(2rem, 5vw, 3.4rem);
+    font-weight: 600;
+    color: var(--text);
+    line-height: 1.2;
+    margin-bottom: 0.5rem;
+  }
+  header h1 span { color: var(--accent); }
+  .header-sub {
+    color: var(--text-muted);
+    font-size: 0.95rem;
+    margin-top: 0.75rem;
+  }
+
+  /* ── NAV ÍNDICE ── */
+  nav {
+    background: var(--surface);
+    border-bottom: 1px solid var(--border);
+    padding: 1rem 2rem;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    display: flex;
+    gap: 1.5rem;
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+  nav a {
+    color: var(--text-muted);
+    text-decoration: none;
+    font-size: 0.85rem;
+    font-family: 'IBM Plex Mono', monospace;
+    transition: color 0.2s;
+  }
+  nav a:hover { color: var(--accent); }
+
+  /* ── LAYOUT ── */
+  main {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 3rem 2rem 6rem;
+  }
+
+  section {
+    margin-bottom: 4rem;
+    scroll-margin-top: 4rem;
+  }
+
+  /* ── SEÇÃO HEADER ── */
+  .section-label {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.7rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--accent2);
+    margin-bottom: 0.6rem;
+  }
+  h2 {
+    font-family: 'IBM Plex Serif', serif;
+    font-size: 1.9rem;
+    font-weight: 600;
+    color: var(--text);
+    border-bottom: 1px solid var(--border);
+    padding-bottom: 0.6rem;
+    margin-bottom: 1.5rem;
+  }
+  h3 {
+    font-size: 1.1rem;
+    font-weight: 600;
+    color: var(--accent);
+    margin: 1.5rem 0 0.6rem;
+  }
+  p { margin-bottom: 1rem; color: var(--text-muted); }
+  strong { color: var(--text); }
+
+  /* ── CARDS ── */
+  .card-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 1rem;
+    margin: 1.5rem 0;
+  }
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 1.25rem 1rem;
+    position: relative;
+  }
+  .card-icon {
+    font-size: 1.5rem;
+    margin-bottom: 0.5rem;
+  }
+  .card h4 {
+    font-size: 0.95rem;
+    font-weight: 700;
+    color: var(--text);
+    margin-bottom: 0.4rem;
+  }
+  .card p {
+    font-size: 0.85rem;
+    margin: 0;
+  }
+  .card-accent-blue  { border-left: 3px solid var(--accent); }
+  .card-accent-orange{ border-left: 3px solid var(--accent2); }
+  .card-accent-green { border-left: 3px solid var(--accent3); }
+  .card-accent-purple{ border-left: 3px solid var(--accent4); }
+
+  /* ── CALLOUT ── */
+  .callout {
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    border-left: 4px solid var(--accent);
+    border-radius: 0 8px 8px 0;
+    padding: 1.25rem 1.5rem;
+    margin: 1.5rem 0;
+  }
+  .callout.orange { border-left-color: var(--accent2); }
+  .callout.green  { border-left-color: var(--accent3); }
+  .callout.purple { border-left-color: var(--accent4); }
+  .callout-title {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.75rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 0.5rem;
+  }
+  .callout.orange .callout-title { color: var(--accent2); }
+  .callout.green  .callout-title { color: var(--accent3); }
+  .callout.purple .callout-title { color: var(--accent4); }
+  .callout p { margin: 0; font-size: 0.95rem; }
+
+  /* ── MATH ── */
+  .math-block {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 1.5rem;
+    margin: 1.25rem 0;
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.9rem;
+    overflow-x: auto;
+  }
+  .math-block .eq-label {
+    font-size: 0.7rem;
+    color: var(--text-dim);
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    display: block;
+    margin-bottom: 0.75rem;
+  }
+  .math-block .eq {
+    font-size: 1.1rem;
+    color: var(--accent);
+    display: block;
+    margin-bottom: 0.5rem;
+  }
+  .math-block .eq-desc {
+    font-family: 'IBM Plex Sans', sans-serif;
+    font-size: 0.85rem;
+    color: var(--text-muted);
+  }
+
+  /* ── TABELA ── */
+  .table-wrap {
+    overflow-x: auto;
+    margin: 1.5rem 0;
+    border-radius: 8px;
+    border: 1px solid var(--border);
+  }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.88rem;
+  }
+  th {
+    background: var(--surface2);
+    color: var(--text);
+    font-weight: 600;
+    padding: 0.6rem 1rem;
+    text-align: left;
+    border-bottom: 1px solid var(--border);
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.8rem;
+    letter-spacing: 0.05em;
+  }
+  td {
+    padding: 0.5rem 1rem;
+    border-bottom: 1px solid var(--border);
+    color: var(--text-muted);
+  }
+  tr:last-child td { border-bottom: none; }
+  tr:hover td { background: rgba(88,166,255,0.03); }
+  td:first-child { color: var(--text); font-weight: 500; }
+  td:last-child  { font-family: 'IBM Plex Mono', monospace; color: var(--accent3); }
+
+  /* ── PASSOS ── */
+  .steps { margin: 1.5rem 0; }
+  .step {
+    display: flex;
+    gap: 1rem;
+    margin-bottom: 1.2rem;
+  }
+  .step-num {
+    flex-shrink: 0;
+    width: 2rem;
+    height: 2rem;
+    background: var(--accent);
+    color: var(--bg);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'IBM Plex Mono', monospace;
+    font-weight: 600;
+    font-size: 0.85rem;
+    margin-top: 0.1rem;
+  }
+  .step-body h4 {
+    font-size: 0.95rem;
+    font-weight: 700;
+    color: var(--text);
+    margin-bottom: 0.25rem;
+  }
+  .step-body p { font-size: 0.9rem; margin: 0; }
+  .code-inline {
+    font-family: 'IBM Plex Mono', monospace;
+    background: rgba(88,166,255,0.1);
+    color: var(--accent);
+    padding: 0.1em 0.4em;
+    border-radius: 3px;
+    font-size: 0.88em;
+  }
+
+  /* ── PLACEHOLDERS DE IMAGEM ── */
+  .img-placeholder {
+    background: var(--surface);
+    border: 2px dashed var(--border);
+    border-radius: 8px;
+    padding: 2.5rem 1rem;
+    text-align: center;
+    color: var(--text-dim);
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.8rem;
+    margin: 1.5rem 0;
+  }
+  .img-placeholder .img-tag {
+    display: block;
+    color: var(--accent);
+    font-size: 1rem;
+    margin-bottom: 0.5rem;
+  }
+
+  /* ── NUMEROS ADIMENSIONAIS ── */
+  .pi-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 1rem;
+    margin: 1.5rem 0;
+  }
+  .pi-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 1.25rem;
+  }
+  .pi-name {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 1.4rem;
+    font-weight: 600;
+    margin-bottom: 0.25rem;
+  }
+  .pi-formula {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.85rem;
+    color: var(--accent3);
+    margin-bottom: 0.6rem;
+  }
+  .pi-desc { font-size: 0.85rem; color: var(--text-muted); margin: 0; }
+
+  /* ── SEMELHANÇA ── */
+  .similarity-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 1rem;
+    margin: 1.5rem 0;
+  }
+  @media (max-width: 640px) { .similarity-row { grid-template-columns: 1fr; } }
+  .sim-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 1.25rem;
+    text-align: center;
+  }
+  .sim-icon { font-size: 2rem; margin-bottom: 0.5rem; }
+  .sim-card h4 { font-size: 0.95rem; margin-bottom: 0.5rem; }
+  .sim-card p { font-size: 0.82rem; color: var(--text-muted); margin: 0; }
+
+  /* ── EXEMPLO RESOLVIDO ── */
+  .example-box {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    overflow: hidden;
+    margin: 1.5rem 0;
+  }
+  .example-header {
+    background: var(--surface2);
+    padding: 0.75rem 1.25rem;
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    border-bottom: 1px solid var(--border);
+  }
+  .example-badge {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.7rem;
+    background: var(--accent2);
+    color: #000;
+    padding: 0.15em 0.6em;
+    border-radius: 4px;
+    text-transform: uppercase;
+    font-weight: 600;
+  }
+  .example-title { font-weight: 600; font-size: 0.95rem; }
+  .example-body { padding: 1.25rem; }
+  .example-body p { font-size: 0.9rem; }
+
+  /* ── DISCLAIMER ── */
+  .tag-note {
+    background: rgba(247,147,30,0.08);
+    border: 1px solid rgba(247,147,30,0.3);
+    border-radius: 6px;
+    padding: 0.75rem 1rem;
+    font-size: 0.82rem;
+    color: var(--text-muted);
+    margin-bottom: 1rem;
+  }
+  .tag-note code {
+    font-family: 'IBM Plex Mono', monospace;
+    color: var(--accent2);
+  }
+
+  /* ── FOOTER ── */
+  footer {
+    text-align: center;
+    padding: 2rem;
+    border-top: 1px solid var(--border);
+    color: var(--text-dim);
+    font-size: 0.8rem;
+    font-family: 'IBM Plex Mono', monospace;
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="header-eyebrow">15000280 — Fenômenos de Transporte · Capítulo 07</div>
+  <h1>Análise <span>Dimensional</span><br>e Semelhança</h1>
+  <div class="header-sub">prof. Alejandro Martins · CEng – UFPel</div>
+</header>
+
+<nav>
+  <a href="#motivacao">Por que?</a>
+  <a href="#dimensoes">Dimensões</a>
+  <a href="#buckingham">Teorema π</a>
+  <a href="#numeros">Números π</a>
+  <a href="#semelhanca">Semelhança</a>
+  <a href="#aplicacoes">Aplicações</a>
+</nav>
+
+<main>
+
+  <!-- ── MOTIVAÇÃO ── -->
+  <section id="motivacao">
+    <div class="section-label">Motivação</div>
+    <h2>Por que analisar dimensionalmente?</h2>
+
+    <p>Imagine que você precisa entender como a <strong>força de arrasto</strong> sobre um submarino depende de sua velocidade, tamanho, e das propriedades do fluido ao redor. Se você variasse cada parâmetro em dez pontos, com cinco variáveis independentes, precisaria de <strong>10⁵ = 100 000 experimentos</strong>. Inviável.</p>
+
+    <p>A análise dimensional é a ferramenta que transforma esse caos em <strong>poucos grupos adimensionais</strong> — e esses grupos carregam toda a física do problema.</p>
+
+    <div class="card-grid">
+      <div class="card card-accent-blue">
+        <div class="card-icon">🔬</div>
+        <h4>Guia experimentos</h4>
+        <p>Reduz variáveis independentes e define quais ensaios realmente importam.</p>
+      </div>
+      <div class="card card-accent-orange">
+        <div class="card-icon">📐</div>
+        <h4>Escala modelos</h4>
+        <p>Permite testar uma miniatura e extrapolar os resultados para o protótipo real.</p>
+      </div>
+      <div class="card card-accent-green">
+        <div class="card-icon">⚖️</div>
+        <h4>Revela física</h4>
+        <p>Evidencia a importância relativa de inércia, viscosidade, gravidade e tensão superficial.</p>
+      </div>
+      <div class="card card-accent-purple">
+        <div class="card-icon">🔗</div>
+        <h4>Une teoria e dados</h4>
+        <p>Dá forma universal às correlações empíricas — válidas para qualquer fluido ou escala.</p>
+      </div>
+    </div>
+
+    <div class="callout">
+      <div class="callout-title">Ideia central</div>
+      <p>As leis da física são independentes do sistema de unidades. Qualquer equação que descreva um fenômeno físico real deve ser <strong>dimensionalmente homogênea</strong> — todos os termos precisam ter as mesmas dimensões.</p>
+    </div>
+  </section>
+
+  <!-- ── DIMENSÕES ── -->
+  <section id="dimensoes">
+    <div class="section-label">Fundamentos</div>
+    <h2>Dimensões Primárias e Derivadas</h2>
+
+    <p>Toda grandeza física é expressa em termos de um conjunto mínimo de <strong>dimensões primárias</strong>. Em mecânica dos fluidos usamos o sistema MLTθ:</p>
+
+    <div class="math-block">
+      <span class="eq-label">Dimensões primárias (sistema MLTθ)</span>
+      <span class="eq">M — massa · L — comprimento · T — tempo · θ — temperatura</span>
+      <span class="eq-desc">Todas as outras grandezas se expressam como potências dessas quatro.</span>
+    </div>
+
+    <div class="img-placeholder">
+      <span class="img-tag">&lt;img src="dimensoes_primarias.png" alt="Diagrama dimensões primárias"&gt;</span>
+      Diagrama: dimensões primárias e derivadas
+    </div>
+
+    <h3>Grandezas derivadas — referência rápida</h3>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr><th>Grandeza</th><th>Símbolo</th><th>Dimensão</th></tr>
+        </thead>
+        <tbody>
+          <tr><td colspan="3" style="background:var(--surface2);color:var(--text-dim);font-size:0.75rem;font-family:'IBM Plex Mono',monospace;padding:0.3rem 1rem">GEOMETRIA</td></tr>
+          <tr><td>Área</td><td>A</td><td>L²</td></tr>
+          <tr><td>Volume</td><td>V</td><td>L³</td></tr>
+          <tr><td colspan="3" style="background:var(--surface2);color:var(--text-dim);font-size:0.75rem;font-family:'IBM Plex Mono',monospace;padding:0.3rem 1rem">CINEMÁTICA</td></tr>
+          <tr><td>Velocidade</td><td>U</td><td>LT⁻¹</td></tr>
+          <tr><td>Velocidade angular</td><td>ω</td><td>T⁻¹</td></tr>
+          <tr><td>Vazão volumétrica</td><td>Q</td><td>L³T⁻¹</td></tr>
+          <tr><td>Fluxo de massa</td><td>ṁ</td><td>MT⁻¹</td></tr>
+          <tr><td colspan="3" style="background:var(--surface2);color:var(--text-dim);font-size:0.75rem;font-family:'IBM Plex Mono',monospace;padding:0.3rem 1rem">DINÂMICA</td></tr>
+          <tr><td>Força</td><td>F</td><td>MLT⁻²</td></tr>
+          <tr><td>Pressão / Tensão</td><td>p, τ</td><td>ML⁻¹T⁻²</td></tr>
+          <tr><td>Energia / Trabalho</td><td>E, W</td><td>ML²T⁻²</td></tr>
+          <tr><td>Potência</td><td>P</td><td>ML²T⁻³</td></tr>
+          <tr><td>Torque</td><td>T</td><td>ML²T⁻²</td></tr>
+          <tr><td colspan="3" style="background:var(--surface2);color:var(--text-dim);font-size:0.75rem;font-family:'IBM Plex Mono',monospace;padding:0.3rem 1rem">PROPRIEDADES DO FLUIDO</td></tr>
+          <tr><td>Densidade</td><td>ρ</td><td>ML⁻³</td></tr>
+          <tr><td>Viscosidade dinâmica</td><td>μ</td><td>ML⁻¹T⁻¹</td></tr>
+          <tr><td>Viscosidade cinemática</td><td>ν</td><td>L²T⁻¹</td></tr>
+          <tr><td>Tensão superficial</td><td>σ</td><td>MT⁻²</td></tr>
+          <tr><td>Condutividade térmica</td><td>k</td><td>MLT⁻³θ⁻¹</td></tr>
+          <tr><td>Calor específico</td><td>Cₚ, Cᵥ</td><td>L²T⁻²θ⁻¹</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="callout orange">
+      <div class="callout-title">Homogeneidade dimensional</div>
+      <p>Uma equação é <strong>dimensionalmente homogênea</strong> quando todos os seus termos têm as mesmas dimensões. Isso não garante que a equação esteja correta — mas se ela <em>não</em> for homogênea, está certamente errada.</p>
+    </div>
+  </section>
+
+  <!-- ── BUCKINGHAM ── -->
+  <section id="buckingham">
+    <div class="section-label">Método</div>
+    <h2>Teorema π de Buckingham</h2>
+
+    <p>Se um problema físico envolve <strong>n variáveis</strong> e <strong>m dimensões primárias independentes</strong>, então o fenômeno pode ser descrito por <strong>k = n − m grupos adimensionais</strong> (os "π de Buckingham").</p>
+
+    <div class="math-block">
+      <span class="eq-label">Relação fundamental</span>
+      <span class="eq">k = n − m</span>
+      <span class="eq-desc">
+        k — número de grupos adimensionais π independentes<br>
+        n — número total de variáveis que influenciam o fenômeno<br>
+        m — número de dimensões primárias envolvidas
+      </span>
+    </div>
+
+    <h3>Roteiro de aplicação — passo a passo</h3>
+
+    <div class="steps">
+      <div class="step">
+        <div class="step-num">1</div>
+        <div class="step-body">
+          <h4>Liste todas as variáveis relevantes</h4>
+          <p>Identifique a variável dependente e todas as independentes que influenciam o fenômeno. Aqui mora o julgamento de engenharia: incluir variáveis demais complica; deixar de fora destrói a análise.</p>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-num">2</div>
+        <div class="step-body">
+          <h4>Escreva as equações dimensionais de cada variável</h4>
+          <p>Expresse cada grandeza em termos de M, L, T (e θ, se há calor). Conte as dimensões primárias efetivamente presentes: esse é m.</p>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-num">3</div>
+        <div class="step-body">
+          <h4>Calcule k = n − m</h4>
+          <p>Esse é o número de grupos adimensionais π que caracterizarão o problema.</p>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-num">4</div>
+        <div class="step-body">
+          <h4>Escolha a base (variáveis repetidas)</h4>
+          <p>Selecione m variáveis que sejam dimensionalmente independentes entre si para formar a "base". A convenção em mecânica dos fluidos é adotar <span class="code-inline">ρ · V · D</span> (ou equivalentes) como base quando possível — isso naturalmente produz números conhecidos como Re, Fr e Eu.</p>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-num">5</div>
+        <div class="step-body">
+          <h4>Monte os grupos π</h4>
+          <p>Para cada variável restante, escreva <span class="code-inline">πᵢ = (base)^expoentes × variável_restante</span> e resolva para os expoentes exigindo que o resultado seja adimensional (dimensão = M⁰L⁰T⁰).</p>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-num">6</div>
+        <div class="step-body">
+          <h4>Reescreva o problema</h4>
+          <p>A função original com n variáveis vira uma relação entre k grupos adimensionais. Essa forma é a mais compacta e universal para correlação de dados experimentais.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- EXEMPLO RESOLVIDO: SONAR -->
+    <div class="example-box">
+      <div class="example-header">
+        <span class="example-badge">Exemplo resolvido</span>
+        <span class="example-title">Arrasto em sonar de submarino — semelhança dinâmica completa</span>
+      </div>
+      <div class="example-body">
+        <p><strong>Contexto:</strong> Um sonar cilíndrico é testado em modelo escala 1:5 em água a 20 °C. A velocidade do modelo é <span class="code-inline">Vₘ = 60 km/h</span> e mede-se força <span class="code-inline">Fₘ = 30 N</span>. O protótipo operará em água a 4 °C. Qual a velocidade do protótipo para semelhança completa? Qual a força de arrasto esperada?</p>
+
+        <div class="math-block">
+          <span class="eq-label">Variáveis: F (arrasto), V (velocidade), ρ (densidade), μ (viscosidade), D (diâmetro) → n=5, m=3, k=2</span>
+          <span class="eq">π₁ = F / (ρ V² D²)   ·   π₂ = Re = ρ V D / μ</span>
+          <span class="eq-desc">
+            Para semelhança dinâmica completa: Reₘ = Reₚ<br><br>
+            Dados: ρ₂₀ = 998 kg/m³, μ₂₀ = 1,002×10⁻³ Pa·s (20°C)<br>
+            ρ₄  = 1000 kg/m³, μ₄  = 1,567×10⁻³ Pa·s (4°C)<br><br>
+            Reₘ = Reₚ  →  ρₘVₘDₘ/μₘ = ρₚVₚDₚ/μₚ<br><br>
+            Vₚ = Vₘ · (Dₘ/Dₚ) · (ρₘ/ρₚ) · (μₚ/μₘ)<br>
+            Vₚ = 60 · (1/5) · (998/1000) · (1,567/1,002)<br>
+            <strong>Vₚ ≈ 18,8 km/h</strong><br><br>
+            Igualdade dos π₁: F/(ρV²D²) igual nos dois casos<br>
+            Fₐₚ = Fₘ · (ρₚ/ρₘ) · (Vₚ/Vₘ)² · (Dₚ/Dₘ)²<br>
+            Fₐₚ = 30 · (1000/998) · (18,8/60)² · (5)²<br>
+            <strong>Fₐₚ ≈ 29,5 N</strong>
+          </span>
+        </div>
+
+        <div class="callout green" style="margin-top:1rem">
+          <div class="callout-title">Lição do exemplo</div>
+          <p>A escala 1:5 não significa que a velocidade do protótipo seja 5× menor. A viscosidade diferente (água fria vs. água quente) altera toda a conta — e seria impossível perceber isso sem a análise dimensional explícita.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- EXEMPLO: TUBO -->
+    <div class="example-box">
+      <div class="example-header">
+        <span class="example-badge">Exemplo resolvido</span>
+        <span class="example-title">Queda de pressão em tubo rugoso</span>
+      </div>
+      <div class="example-body">
+        <p><strong>Contexto:</strong> A queda de pressão ΔP ao longo de um tubo depende de: comprimento L, velocidade média V, diâmetro D, rugosidade ε, densidade ρ e viscosidade μ. Encontre os grupos adimensionais.</p>
+        <div class="math-block">
+          <span class="eq-label">n = 7 variáveis, m = 3 dimensões → k = 4 grupos π</span>
+          <span class="eq">π₁ = ΔP/(ρV²)   π₂ = L/D   π₃ = ε/D   π₄ = ρVD/μ = Re</span>
+          <span class="eq-desc">
+            A relação geral é: ΔP/(ρV²) = f(L/D, ε/D, Re)<br><br>
+            Isso é exatamente a equação de Darcy-Weisbach! O fator de atrito f  de Moody é uma função de ε/D e Re — resultado que a análise dimensional revela sem resolver a equação de Navier-Stokes.
+          </span>
+        </div>
+      </div>
+    </div>
+
+    <div class="img-placeholder">
+      <span class="img-tag">&lt;img src="buckingham_passos.png" alt="Fluxograma do método de Buckingham"&gt;</span>
+      Fluxograma: roteiro de aplicação do teorema π
+    </div>
+  </section>
+
+  <!-- ── NÚMEROS ADIMENSIONAIS ── -->
+  <section id="numeros">
+    <div class="section-label">Números π da Mecânica dos Fluidos</div>
+    <h2>Os grandes números adimensionais</h2>
+
+    <p>Cada número adimensional é uma <strong>razão de forças</strong>. Comparar magnitudes revela qual força governa o problema — e portanto qual física não pode ser negligenciada.</p>
+
+    <div class="pi-grid">
+      <div class="pi-card">
+        <div class="pi-name" style="color:var(--accent)">Re</div>
+        <div class="pi-formula">Re = ρVL/μ = VL/ν</div>
+        <p class="pi-desc"><strong>Reynolds</strong> — razão inércia/viscosidade. Governa a transição laminar↔turbulento. Re baixo: escoamento previsível em camadas. Re alto: turbulência, mistura intensa.</p>
+      </div>
+      <div class="pi-card">
+        <div class="pi-name" style="color:var(--accent2)">Fr</div>
+        <div class="pi-formula">Fr = V/√(gL)</div>
+        <p class="pi-desc"><strong>Froude</strong> — razão inércia/gravidade. Essencial quando há superfície livre (rios, barragens, navios). Fr = 1: onda crítica. Fr &gt; 1: escoamento supercrítico.</p>
+      </div>
+      <div class="pi-card">
+        <div class="pi-name" style="color:var(--accent3)">Ma</div>
+        <div class="pi-formula">Ma = V/c  (c = vel. do som)</div>
+        <p class="pi-desc"><strong>Mach</strong> — razão velocidade/velocidade do som. Ma &lt; 1: subsônico. Ma &gt; 1: supersônico. Compressibilidade é desprezível abaixo de Ma ≈ 0,3.</p>
+      </div>
+      <div class="pi-card">
+        <div class="pi-name" style="color:var(--accent4)">Eu</div>
+        <div class="pi-formula">Eu = ΔP/(ρV²)</div>
+        <p class="pi-desc"><strong>Euler</strong> — razão pressão/inércia. Governa perdas de carga, coeficientes de arrasto e sustentação. Também aparece como coeficiente de pressão Cp.</p>
+      </div>
+      <div class="pi-card">
+        <div class="pi-name" style="color:var(--yellow)">We</div>
+        <div class="pi-formula">We = ρV²L/σ</div>
+        <p class="pi-desc"><strong>Weber</strong> — razão inércia/tensão superficial. Importa em gotas, jatos finos, escoamentos com bolhas e interfaces entre fluidos imiscíveis.</p>
+      </div>
+      <div class="pi-card">
+        <div class="pi-name" style="color:var(--red)">Ca</div>
+        <div class="pi-formula">Ca = μV/σ</div>
+        <p class="pi-desc"><strong>Capilaridade</strong> — razão forças viscosas/tensão superficial. Governa escoamentos em microcanais, impressão de tinta e recuperação de petróleo.</p>
+      </div>
+    </div>
+
+    <div class="img-placeholder">
+      <span class="img-tag">&lt;img src="tabela_numeros_adimensionais.png" alt="Tabela completa de números adimensionais"&gt;</span>
+      Tabela: números adimensionais da mecânica dos fluidos (do livro)
+    </div>
+  </section>
+
+  <!-- ── SEMELHANÇA ── -->
+  <section id="semelhanca">
+    <div class="section-label">Semelhança Física</div>
+    <h2>Semelhança: modelo ↔ protótipo</h2>
+
+    <p>Um <strong>modelo</strong> é uma versão em escala (reduzida ou ampliada) do <strong>protótipo</strong>. Para que os resultados do modelo sejam válidos no protótipo, é necessária <strong>semelhança física completa</strong> — e ela tem três camadas:</p>
+
+    <div class="similarity-row">
+      <div class="sim-card">
+        <div class="sim-icon">📏</div>
+        <h4 style="color:var(--accent)">Geométrica</h4>
+        <p>Razão de escala linear idêntica em todas as três dimensões. Ângulos e orientações preservados. <em>É a condição mínima.</em></p>
+      </div>
+      <div class="sim-card">
+        <div class="sim-icon">🌊</div>
+        <h4 style="color:var(--accent2)">Cinemática</h4>
+        <p>Campos de velocidade proporcionais: mesma escala de comprimento e de tempo. Linhas de corrente geometricamente similares.</p>
+      </div>
+      <div class="sim-card">
+        <div class="sim-icon">⚡</div>
+        <h4 style="color:var(--accent3)">Dinâmica</h4>
+        <p>Razões entre todas as forças (inércial, viscosa, gravitacional, etc.) iguais entre modelo e protótipo. <em>É a condição mais exigente.</em></p>
+      </div>
+    </div>
+
+    <div class="callout">
+      <div class="callout-title">Regra prática para semelhança dinâmica</div>
+      <p>Iguale os números adimensionais relevantes entre modelo e protótipo. Quais números? Depende das forças presentes:</p>
+    </div>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr><th>Tipo de escoamento</th><th>Números a igualar</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Incompressível, sem superfície livre</td><td>Re</td></tr>
+          <tr><td>Incompressível, com superfície livre</td><td>Re e Fr</td></tr>
+          <tr><td>Compressível (aeronaves, foguetes)</td><td>Re e Ma</td></tr>
+          <tr><td>Interface fluido-fluido (bolhas, gotas)</td><td>Re, We (e Ca se necessário)</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="img-placeholder">
+      <span class="img-tag">&lt;img src="modelo_tunel_vento.png" alt="Modelo em túnel de vento"&gt;</span>
+      Foto: modelo reduzido do Brennand Plaza em túnel de vento (escala 1/285)
+    </div>
+
+    <div class="img-placeholder">
+      <span class="img-tag">&lt;img src="modelo_barragem.png" alt="Modelo reduzido de barragem"&gt;</span>
+      Foto: modelo reduzido da barragem de Pedrógão — Portugal
+    </div>
+
+    <h3>Vantagens do ensaio em modelo</h3>
+    <div class="card-grid">
+      <div class="card card-accent-blue">
+        <h4>Custo e tempo</h4>
+        <p>Construir e testar um modelo é drasticamente mais barato do que construir o protótipo errado.</p>
+      </div>
+      <div class="card card-accent-orange">
+        <h4>Fluido diferente</h4>
+        <p>Pode-se usar ar no lugar de água (ou vice-versa) para atingir o Re desejado com instalação menor.</p>
+      </div>
+      <div class="card card-accent-green">
+        <h4>Escala flexível</h4>
+        <p>Modelos reduzidos para grandes estruturas; modelos ampliados para micro-dispositivos (MEMS, gotículas).</p>
+      </div>
+      <div class="card card-accent-purple">
+        <h4>Extrapolação válida</h4>
+        <p>Os grupos adimensionais garantem que os resultados do modelo se traduzem quantitativamente ao protótipo.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── APLICAÇÕES ── -->
+  <section id="aplicacoes">
+    <div class="section-label">Aplicações Práticas</div>
+    <h2>Onde isso aparece na engenharia</h2>
+
+    <div class="card-grid">
+      <div class="card card-accent-blue">
+        <div class="card-icon">✈️</div>
+        <h4>Túneis de vento</h4>
+        <p>Aeronaves, automóveis e edifícios são testados em modelos menores com Re igualado ao protótipo.</p>
+      </div>
+      <div class="card card-accent-orange">
+        <div class="card-icon">🚢</div>
+        <h4>Tanques de reboque</h4>
+        <p>Modelos de navios ensaiados para prever resistência de ondas (Fr) e arrasto viscoso (Re).</p>
+      </div>
+      <div class="card card-accent-green">
+        <div class="card-icon">💧</div>
+        <h4>Hidráulica fluvial</h4>
+        <p>Barragens, tomadas d'água e comportas testadas em modelos reduzidos com Fr igual.</p>
+      </div>
+      <div class="card card-accent-purple">
+        <div class="card-icon">⚙️</div>
+        <h4>Bombas e turbinas</h4>
+        <p>Similitude permite escalar desempenho de protótipos de bombas a partir de modelos menores com Re e Fr iguais.</p>
+      </div>
+    </div>
+
+    <!-- EXEMPLO: NAVIO -->
+    <div class="example-box">
+      <div class="example-header">
+        <span class="example-badge">Exemplo resolvido</span>
+        <span class="example-title">Resistência de navio — modelo escala 1:20</span>
+      </div>
+      <div class="example-body">
+        <p><strong>Enunciado:</strong> Um modelo em escala 1:20 de um casco de navio é rebocado a 3,6 m/s e mede-se resistência de 12,2 N. Determinar a velocidade de reboque do protótipo e a força de arrasto esperada (escoamento com superfície livre → semelhança por Fr).</p>
+        <div class="math-block">
+          <span class="eq-label">Semelhança por número de Froude: Frₘ = Frₚ</span>
+          <span class="eq">Vₚ = Vₘ · √(Lₚ/Lₘ) = 3,6 · √20 ≈ 16,1 m/s</span>
+          <span class="eq-desc">
+            Extrapolação da força (mesma densidade, água):<br>
+            Fₚ/Fₘ = (Lₚ/Lₘ)³ = 20³ = 8000<br>
+            <strong>Fₚ = 12,2 × 8000 ≈ 97 600 N ≈ 97,6 kN</strong>
+          </span>
+        </div>
+        <div class="callout green" style="margin-top:1rem">
+          <div class="callout-title">Por que Fr e não Re?</div>
+          <p>Navios têm superfície livre — a gravidade governa a geração de ondas. Igualar Re e Fr simultaneamente com o mesmo fluido é matematicamente impossível em modelos reduzidos; em naval, Fr é prioritário e a discrepância de Re é corrigida por tabelas de atrito.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- EXEMPLO: BOMBA -->
+    <div class="example-box">
+      <div class="example-header">
+        <span class="example-badge">Exemplo resolvido</span>
+        <span class="example-title">Escalonamento de bomba hidráulica (escala 1:4)</span>
+      </div>
+      <div class="example-body">
+        <p><strong>Contexto:</strong> Uma bomba protótipo deve entregar Q = 1,2 m³/s com ΔP = 400 kPa. O modelo é ensaiado em escala 1:4. Quais Q e ΔP esperar no modelo? Se o modelo consome 8 000 kW, quanto consumirá o protótipo?</p>
+        <div class="math-block">
+          <span class="eq-label">Leis de semelhança para turbomáquinas (Re iguais)</span>
+          <span class="eq">Qₘ = Qₚ · (Dₘ/Dₚ)³ = 1,2 · (1/4)³ = 0,0188 m³/s</span>
+          <span class="eq">ΔPₘ = ΔPₚ · (Dₘ/Dₚ)² = 400 · (1/4)² = 25 kPa</span>
+          <span class="eq">Pₚ = Pₘ · (Dₚ/Dₘ)⁵ = 8000 · 4⁵ ≈ 8 192 000 kW</span>
+          <span class="eq-desc">→ Resultado: ~8,2 GW — o modelo de bomba em escala 1:4 exige potência 1024× menor que o protótipo.</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="img-placeholder">
+      <span class="img-tag">&lt;img src="modelo_paulo_afonso.png" alt="Modelo tomada d'água Paulo Afonso IV"&gt;</span>
+      Foto: modelo em escala da tomada d'água da UHE Paulo Afonso IV (CHESF / Ishikawajima, 1978)
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  prof. Alejandro Martins · CEng – UFPel · 15000280 Fenômenos de Transporte · Capítulo 07
+</footer>
+
+</body>
+</html>
