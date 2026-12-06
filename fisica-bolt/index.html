@@ -137,6 +137,11 @@ table.apt{border-collapse:collapse;font-size:15px;margin:8px 0}
 table.apt td,table.apt th{border-bottom:1px solid var(--line);padding:6px 12px;text-align:right;white-space:nowrap}
 table.apt td:first-child,table.apt th:first-child{text-align:left}
 body.vista .apendice{display:none}
+.vidgrid{display:grid;grid-template-columns:minmax(0,340px) minmax(0,1fr);gap:28px;align-items:center}
+@media(max-width:700px){.vidgrid{grid-template-columns:minmax(0,1fr)}}
+.vidbox{max-width:340px;width:100%;margin:0 auto}
+.vidbox video{width:100%;aspect-ratio:9/16;display:block;border-radius:14px;background:#10151d;box-shadow:0 2px 10px rgba(0,0,0,.15)}
+body.vista #video{display:none}
 ol.refs{list-style:none;padding:0}ol.refs b{margin-right:4px}
 cite.ref{white-space:nowrap}
 .sintese svg{width:100%;height:auto;display:block}
@@ -236,10 +241,21 @@ body.v-graficos #potencia,body.v-graficos #perdas,body.v-graficos #graficos{disp
 </section>
 
 <nav class="nav" aria-label="Seções">
-  <a href="#potencia">Potência</a><a href="#perdas">Perdas</a><a href="#graficos">Gráficos</a><a href="#musculos">Músculos</a><a href="#laboratorio">Laboratório</a><a href="#foto">A foto</a><a href="#aprender">Objetivos</a><a href="#origem">Origem</a><a href="#conceitos">Conceitos</a><a href="#exemplos">Exemplos</a><a href="#casos">Casos</a><a href="#mitos">Mitos</a><a href="#sintese">Síntese</a><a href="#quiz">Quiz</a><a href="#socraticas">Para pensar</a><a href="#referencias">Referências</a><a href="#apendice">Apêndice</a>
+  <a href="#video">Vídeo</a><a href="#potencia">Potência</a><a href="#perdas">Perdas</a><a href="#graficos">Gráficos</a><a href="#musculos">Músculos</a><a href="#laboratorio">Laboratório</a><a href="#foto">A foto</a><a href="#aprender">Objetivos</a><a href="#origem">Origem</a><a href="#conceitos">Conceitos</a><a href="#exemplos">Exemplos</a><a href="#casos">Casos</a><a href="#mitos">Mitos</a><a href="#sintese">Síntese</a><a href="#quiz">Quiz</a><a href="#socraticas">Para pensar</a><a href="#referencias">Referências</a><a href="#apendice">Apêndice</a>
 </nav>
 
 <main>
+<section class="band" id="video">
+  <div class="wrap vidgrid">
+    <div class="vidbox"><video src="bolt.mp4" poster="img/bolt-video-capa.jpg" controls preload="metadata" playsinline aria-label="Vídeo-resumo do infográfico, 2 minutos, com narração e legendas"></video></div>
+    <div>
+      <h2>Resumo em vídeo: 2 minutos</h2>
+      <p>Antes de explorar, assista ao resumo narrado. Ele percorre o infográfico em 8 cenas: a força que vem do chão, as resistências e a velocidade máxima, o pico da potência, quanto se perde, os músculos em ação e o laboratório.</p>
+      <p style="color:var(--mut);font-size:15px">Formato vertical, com legendas: dá para assistir no celular, inclusive sem som. Depois, use os botões de cada gráfico para pausar, voltar e ver em câmera lenta.</p>
+    </div>
+  </div>
+</section>
+
 <section class="band" id="potencia">
   <div class="wrap">
     <h2>Por que a potência tem pico logo no início</h2>
