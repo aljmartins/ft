@@ -118,18 +118,64 @@ article.socratica{background:var(--card);border:1px solid var(--line);border-rad
 .tipo{font-size:14px;color:var(--acc);font-weight:700}.pergunta{font-weight:600;font-size:18px;margin:4px 0}
 details summary{cursor:pointer;min-height:32px;color:var(--acc);font-weight:600}
 #referencias li{margin-bottom:8px;font-size:15px}
+.mini{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:6px 0 8px}
+.mini button{min-height:36px;padding:0 12px;font-size:14px}
+.mini button[data-act=play]{background:var(--track);border-color:var(--track);color:#fff}
+.mini .spdg{display:inline-flex;gap:3px}
+.mini .spdg button{padding:0 10px}
+.mini .spdg button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.mini .mt{font:600 18px "Barlow Condensed",sans-serif;color:var(--mut);margin-left:4px;font-variant-numeric:tabular-nums}
+.apendice{background:var(--card);border-top:4px double var(--line)}
+.apx{font-size:14px;color:var(--acc);font-weight:700;margin:0 0 4px}
+.apendice h3{margin-top:26px}
+.eq{font:italic 21px/1.6 "Latin Modern Roman","CMU Serif",Georgia,"Times New Roman",serif;background:var(--bg);border-radius:8px;padding:12px 16px;margin:10px 0;overflow-x:auto;white-space:nowrap}
+.fr{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;margin:0 3px;line-height:1.25}
+.fr>span:first-child{border-bottom:1.5px solid currentColor;padding:0 4px}
+.fr>span:last-child{padding:0 4px}
+.nota{font-size:15px;color:var(--mut);border-left:3px solid var(--line);padding-left:10px}
+table.apt{border-collapse:collapse;font-size:15px;margin:8px 0}
+table.apt td,table.apt th{border-bottom:1px solid var(--line);padding:6px 12px;text-align:right;white-space:nowrap}
+table.apt td:first-child,table.apt th:first-child{text-align:left}
+body.vista .apendice{display:none}
+ol.refs{list-style:none;padding:0}ol.refs b{margin-right:4px}
+cite.ref{white-space:nowrap}
 .sintese svg{width:100%;height:auto;display:block}
 footer{color:var(--mut);font-size:14px}
 @media(prefers-reduced-motion:reduce){*{scroll-behavior:auto}}
+.sitefoot{border-top:1px solid var(--line);padding:22px max(5vw,16px);background:var(--bg)}
+.sitefoot .wrap{display:flex;gap:20px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+.sitefoot p{margin:0;font-size:14px;color:var(--mut);max-width:720px}
+.footlogos{display:flex;gap:10px;align-items:center;margin-left:auto;opacity:.85}
+.footlogos img{height:44px;width:auto;background:#fff;border-radius:8px;padding:3px}
+.tabs{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.tabs a{display:inline-flex;align-items:center;min-height:40px;padding:0 14px;border-radius:8px;border:1px dashed var(--line);color:var(--ink);text-decoration:none;font-weight:600;font-size:15px;background:var(--card)}
+.tabs a:hover{border-color:var(--acc);color:var(--acc)}
+.vistabar{display:none;position:sticky;top:0;z-index:6;background:var(--ink);color:var(--bg);padding:8px max(5vw,16px);font-size:15px}
+.vistabar a{color:var(--bg);font-weight:700;margin-left:12px}
+body.vista .vistabar{display:block}
+body.vista header,body.vista nav.nav,body.vista main>section,body.vista .sitefoot,body.vista .tabs{display:none}
+body.v-corrida .stage,body.v-corrida #laboratorio,body.v-corrida #musculos{display:block}
+body.v-graficos .stage{display:none}
+body.v-graficos #potencia,body.v-graficos #perdas,body.v-graficos #graficos{display:block}
+.balanco{display:grid;grid-template-columns:minmax(0,260px) minmax(0,1fr);gap:24px;align-items:center;margin-top:10px}
+@media(max-width:700px){.balanco{grid-template-columns:minmax(0,1fr)}}
+.donut{position:relative;height:260px;max-width:260px;width:100%}
+.donut canvas{position:absolute;inset:0;width:100%;height:100%}
+.musgrid{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:20px;align-items:start}
+@media(max-width:860px){.musgrid{grid-template-columns:minmax(0,1fr)}}
+.legfig{position:relative;height:clamp(400px,60vw,500px);background:var(--card);border:1px solid var(--line);border-radius:10px}
+.legfig canvas{position:absolute;inset:0;width:100%;height:100%}
+.mbars{display:grid;gap:8px}
+.mbar{display:grid;grid-template-columns:minmax(0,9.5em) minmax(0,1fr) 3.2em;gap:8px;align-items:center;font-size:15px}
+.mbar .tr{height:14px;border-radius:7px;background:var(--line);overflow:hidden}.mbar .tr i{display:block;height:100%;background:#c0302b;border-radius:7px}
+.mbar b{text-align:right;font-variant-numeric:tabular-nums}
+.fase{font:700 24px "Barlow Condensed",sans-serif;margin:4px 0 2px}
+.heat{position:relative;height:200px;margin-top:6px}.heat canvas{position:absolute;inset:0;width:100%;height:100%}
 </style>
 </head>
 <body>
 <header class="band hero">
   <div class="wrap herorow">
-    <div class="logos">
-      <div class="logo"><img src="img/logo-ufpel.png" alt="Logotipo da Universidade Federal de Pelotas"></div>
-      <div class="logo rect"><img src="img/logo-ceng.png" alt="Logotipo do Centro de Engenharias da UFPel"></div>
-    </div>
     <div>
     <p class="inst">Universidade Federal de Pelotas · Centro de Engenharias · Ensino e aprendizagem de Física</p>
     <h1>9,58 s: a física da corrida mais rápida da história</h1>
@@ -138,6 +184,7 @@ footer{color:var(--mut);font-size:14px}
   </div>
 </header>
 
+<div class="vistabar" id="vistabar"><span id="vistatxt"></span><a href="#" id="vistaback">voltar à página completa</a></div>
 <section class="stage" aria-label="Simulação da corrida">
   <div class="wrap">
     <div class="trackfig"><canvas id="track" aria-label="Pista de 100 metros com o corredor do modelo e o corredor do laboratório"></canvas></div>
@@ -151,6 +198,7 @@ footer{color:var(--mut);font-size:14px}
         <input type="radio" name="spd" id="sp4" value="0.2"><label for="sp4">câmera lenta</label>
       </div>
     </div>
+    <div class="tabs"><a href="#vista-corrida" target="_blank" rel="noopener">↗ Abrir a corrida em nova aba</a><a href="#vista-graficos" target="_blank" rel="noopener">↗ Abrir os gráficos em nova aba</a><span style="font-size:14px;color:var(--mut);align-self:center">Coloque as duas janelas lado a lado: quando publicadas na web, elas andam juntas.</span></div>
     <div class="board">
       <div>
         <div class="read">
@@ -178,7 +226,7 @@ footer{color:var(--mut);font-size:14px}
 </section>
 
 <nav class="nav" aria-label="Seções">
-  <a href="#potencia">Potência</a><a href="#perdas">Perdas</a><a href="#graficos">Gráficos</a><a href="#laboratorio">Laboratório</a><a href="#foto">A foto</a><a href="#aprender">Objetivos</a><a href="#origem">Origem</a><a href="#conceitos">Conceitos</a><a href="#exemplos">Exemplos</a><a href="#casos">Casos</a><a href="#mitos">Mitos</a><a href="#sintese">Síntese</a><a href="#quiz">Quiz</a><a href="#socraticas">Para pensar</a><a href="#referencias">Referências</a>
+  <a href="#potencia">Potência</a><a href="#perdas">Perdas</a><a href="#graficos">Gráficos</a><a href="#musculos">Músculos</a><a href="#laboratorio">Laboratório</a><a href="#foto">A foto</a><a href="#aprender">Objetivos</a><a href="#origem">Origem</a><a href="#conceitos">Conceitos</a><a href="#exemplos">Exemplos</a><a href="#casos">Casos</a><a href="#mitos">Mitos</a><a href="#sintese">Síntese</a><a href="#quiz">Quiz</a><a href="#socraticas">Para pensar</a><a href="#referencias">Referências</a><a href="#apendice">Apêndice</a>
 </nav>
 
 <main>
@@ -187,12 +235,12 @@ footer{color:var(--mut);font-size:14px}
     <h2>Por que a potência tem pico logo no início</h2>
     <p class="txt">A potência que acelera Bolt é <b>força resultante × velocidade</b>. Na largada a resultante é enorme, mas a velocidade é quase zero. No fim a velocidade é máxima, mas a resultante é quase zero. O produto só fica grande no meio do caminho. Os números marcados nos gráficos (① ② ③) estão explicados logo abaixo de cada um.</p>
     <div class="big2">
-      <div class="chart"><h3>1 · Dois fatores, um produto</h3><p>Tudo em % do próprio máximo, nos primeiros 6 s.</p>
+      <div class="chart"><h3>1 · Dois fatores, um produto</h3><div class="mini" role="group" aria-label="Controles da corrida"><button type="button" data-act="play">▶ Correr</button><button type="button" data-act="restart">↺ Reiniciar</button><span class="spdg"><button type="button" data-spd="1" aria-pressed="true">1×</button><button type="button" data-spd="0.5" aria-pressed="false">½×</button><button type="button" data-spd="0.2" aria-pressed="false">câmera lenta</button></span><span class="mt">0,00 s</span></div><p>Tudo em % do próprio máximo, nos primeiros 6 s.</p>
         <div class="legend"><span style="--c:var(--s3)">Resultante (% de F₀)</span><span style="--c:var(--s1)">Velocidade (% da máxima)</span><span style="--c:var(--ink)">Potência útil (% do pico)</span></div>
         <div class="fig tall"><canvas id="c-por" data-xmax="6"></canvas><div class="tip"></div></div>
-        <ol class="notes"><li><b>Largada:</b> resultante perto de 100%, velocidade perto de 0 → potência pequena.</li><li><b>Pico (t ≈ 1,0 s, 0,89 s após sair do bloco):</b> 51% da força × 51% da velocidade dá o maior produto, 2,6 kW <cite class="ref" data-ref="hernandezgomez2013">(Hernández Gómez; Marquina; Gómez, 2013)</cite>.</li><li><b>Depois de ~4 s:</b> velocidade quase máxima, resultante quase zero → potência útil quase zero.</li></ol>
+        <ol class="notes"><li><b>Largada:</b> resultante perto de 100%, velocidade perto de 0 → potência pequena.</li><li><b>Pico (t ≈ 1,0 s, 0,89 s após sair do bloco):</b> 51% da força × 51% da velocidade dá o maior produto, 2,6 kW <cite class="ref" data-ref="hernandezgomez2013">[1]</cite>.</li><li><b>Depois de ~4 s:</b> velocidade quase máxima, resultante quase zero → potência útil quase zero.</li></ol>
       </div>
-      <div class="chart"><h3>2 · Para onde vai a potência da força motriz</h3><p>A potência total entregue é F₀·v e cresce com a velocidade; a fatia que acelera encolhe.</p>
+      <div class="chart"><h3>2 · Para onde vai a potência da força motriz</h3><div class="mini" role="group" aria-label="Controles da corrida"><button type="button" data-act="play">▶ Correr</button><button type="button" data-act="restart">↺ Reiniciar</button><span class="spdg"><button type="button" data-spd="1" aria-pressed="true">1×</button><button type="button" data-spd="0.5" aria-pressed="false">½×</button><button type="button" data-spd="0.2" aria-pressed="false">câmera lenta</button></span><span class="mt">0,00 s</span></div><p>A potência total entregue é F₀·v e cresce com a velocidade; a fatia que acelera encolhe.</p>
         <div class="legend"><span style="--c:var(--s3)">Acelera (m·a·v)</span><span style="--c:var(--s2)">Vence a resistência interna (γv·v)</span><span style="--c:var(--s7)">Vence o ar (σv²·v)</span><span style="--c:var(--s1)">Total F₀·v</span></div>
         <div class="fig tall"><canvas id="c-pw"></canvas><div class="tip"></div></div>
         <ol class="notes"><li><b>Primeiros instantes:</b> quase toda a potência vai para acelerar.</li><li><b>Pico da parte útil:</b> 2,6 kW, enquanto as resistências já levam cerca de 2,6 kW também.</li><li><b>Velocidade máxima:</b> ~9,9 kW entregues e 100% deles gastos contra as resistências; nada sobra para acelerar.</li></ol>
@@ -204,11 +252,17 @@ footer{color:var(--mut);font-size:14px}
 <section class="band" id="perdas" style="background:var(--card)">
   <div class="wrap">
     <h2>Quanto do trabalho leva Bolt para a frente e quanto se perde</h2>
-    <p class="txt">Ao longo dos 100 m a força motriz realiza <b>81,6 kJ</b> de trabalho mecânico (F₀ × 100 m). Só uma fatia pequena fica como energia de movimento; o resto é gasto vencendo as resistências <cite class="ref" data-ref="hernandezgomez2013">(Hernández Gómez; Marquina; Gómez, 2013)</cite>.</p>
-    <div class="chart" style="margin-top:12px"><h3>3 · Trabalho acumulado e seu destino</h3><p>Camadas empilhadas: a altura total é o trabalho de F₀ até aquele instante.</p>
+    <p class="txt">Ao longo dos 100 m a força motriz realiza <b>81,6 kJ</b> de trabalho mecânico (F₀ × 100 m). Só uma fatia pequena fica como energia de movimento; o resto é gasto vencendo as resistências <cite class="ref" data-ref="hernandezgomez2013">[1]</cite>.</p>
+    <div class="chart" style="margin-top:12px"><h3>3 · Trabalho acumulado e seu destino</h3><div class="mini" role="group" aria-label="Controles da corrida"><button type="button" data-act="play">▶ Correr</button><button type="button" data-act="restart">↺ Reiniciar</button><span class="spdg"><button type="button" data-spd="1" aria-pressed="true">1×</button><button type="button" data-spd="0.5" aria-pressed="false">½×</button><button type="button" data-spd="0.2" aria-pressed="false">câmera lenta</button></span><span class="mt">0,00 s</span></div><p>Camadas empilhadas: a altura total é o trabalho de F₀ até aquele instante.</p>
       <div class="legend"><span style="--c:var(--s3)">Energia cinética ½mv²</span><span style="--c:var(--s2)">Perdido na resistência interna</span><span style="--c:var(--s7)">Perdido contra o ar</span></div>
       <div class="fig tall"><canvas id="c-e"></canvas><div class="tip"></div></div>
       <ol class="notes"><li><b>No primeiro segundo</b> a maior parte do trabalho ainda vira energia cinética.</li><li><b>Na chegada</b> só 7,8% do trabalho virou movimento; 92,2% foi dissipado.</li></ol>
+    </div>
+    <h3 style="margin-top:22px">Pizza do trabalho, instante a instante</h3>
+    <div class="balanco">
+      <div class="mini" style="grid-column:1/-1" role="group" aria-label="Controles da corrida"><button type="button" data-act="play">▶ Correr</button><button type="button" data-act="restart">↺ Reiniciar</button><span class="spdg"><button type="button" data-spd="1" aria-pressed="true">1×</button><button type="button" data-spd="0.5" aria-pressed="false">½×</button><button type="button" data-spd="0.2" aria-pressed="false">câmera lenta</button></span><span class="mt">0,00 s</span></div>
+      <div class="donut"><canvas id="c-donut" aria-label="Gráfico de rosca com a divisão do trabalho da força motriz até o instante atual"></canvas></div>
+      <div><p style="margin:0 0 6px">A rosca acompanha o replay: mostra como o trabalho feito <b>até o instante atual</b> se divide. No começo quase tudo vira energia cinética; na chegada, a fatia verde encolhe para 7,8%.</p><p id="donut-txt" style="margin:0;font-weight:600"></p></div>
     </div>
     <h3 style="margin-top:22px">Balanço na linha de chegada</h3>
     <div class="split" role="img" aria-label="7,8% energia cinética, 82,6% resistência interna, 9,6% ar"><i style="width:7.8%;background:#00b894">7,8%</i><i style="width:82.6%;background:#e76624">82,6% · resistência interna</i><i style="width:9.6%;background:#6a4ce2">9,6%</i></div>
@@ -217,11 +271,11 @@ footer{color:var(--mut);font-size:14px}
       <span style="--c:#e76624">Perdido na resistência interna (γv)<b>67,4 kJ · 82,6%</b></span>
       <span style="--c:#6a4ce2">Perdido contra o ar (σv²)<b>7,8 kJ · 9,6%</b></span>
     </div>
-    <p style="font-size:15px;color:var(--mut)">Valores obtidos integrando o modelo nesta página; a soma das perdas (75,2 kJ, 92,2%) coincide com a do artigo <cite class="ref" data-ref="hernandezgomez2013">(Hernández Gómez; Marquina; Gómez, 2013)</cite>.</p>
+    <p style="font-size:15px;color:var(--mut)">Valores obtidos integrando o modelo nesta página; a soma das perdas (75,2 kJ, 92,2%) coincide com a do artigo <cite class="ref" data-ref="hernandezgomez2013">[1]</cite>.</p>
     <div class="box txt">
       <h3>Atrito que empurra × “atrito” que dissipa</h3>
       <p>O <b>atrito estático entre sapatilha e pista</b> é a força que impulsiona Bolt. Como o pé não desliza, esse atrito não transforma energia em calor: ele não é uma perda, é o que torna a corrida possível.</p>
-      <p>O que se perde são as <b>resistências</b>: o “atrito interno” de músculos e articulações, que Hill já tratava como resistência proporcional à velocidade <cite class="ref" data-ref="furusawa1927">(Furusawa; Hill; Parkinson, 1927)</cite>, e o atrito com o ar (arrasto). Esses dois somam 92% do trabalho.</p>
+      <p>O que se perde são as <b>resistências</b>: o “atrito interno” de músculos e articulações, que Hill já tratava como resistência proporcional à velocidade <cite class="ref" data-ref="furusawa1927">[2]</cite>, e o atrito com o ar (arrasto). Esses dois somam 92% do trabalho.</p>
       <p style="font-size:15px;color:var(--mut)">Atenção: 81,6 kJ é o trabalho mecânico do modelo. A energia química que os músculos consomem é ainda maior, porque a conversão em trabalho mecânico tem rendimento bem abaixo de 100%.</p>
     </div>
   </div>
@@ -230,12 +284,38 @@ footer{color:var(--mut);font-size:14px}
 <section class="band" id="graficos">
   <div class="wrap">
     <h2>Quatro gráficos, um mesmo instante</h2>
-    <p class="txt">Estes gráficos e os de potência acima seguem a linha vertical do replay. Passe o mouse (ou o dedo) sobre qualquer um para “rebobinar” a corrida até aquele instante. Linha azul: o modelo de <cite class="ref" data-ref="hernandezgomez2013">Hernández Gómez, Marquina e Gómez (2013)</cite>. Pontos: tempos parciais reais a cada 10 m <cite class="ref" data-ref="graubner2011">(Graubner; Nixdorf, 2011)</cite>. Linha laranja tracejada: o corredor da raia 2, que só aparece quando você muda algum valor no Laboratório.</p>
+    <p class="txt">Estes gráficos e os de potência acima seguem a linha vertical do replay. Passe o mouse (ou o dedo) sobre qualquer um para “rebobinar” a corrida até aquele instante. Linha azul: o modelo de <cite class="ref" data-ref="hernandezgomez2013">Hernández Gómez, Marquina e Gómez [1]</cite>. Pontos: tempos parciais reais a cada 10 m <cite class="ref" data-ref="graubner2011">[3]</cite>. Linha laranja tracejada: o corredor da raia 2, que só aparece quando você muda algum valor no Laboratório.</p>
     <div class="charts">
-      <div class="chart"><h3>Posição × tempo</h3><p>A curva fica reta quando a velocidade se estabiliza.</p><div class="legend"><span style="--c:var(--s1)">Bolt (modelo)</span><span style="--c:var(--s2)">Seu experimento</span><span class="dot" style="--c:var(--ink)">Parciais reais</span></div><div class="fig"><canvas id="c-x"></canvas><div class="tip"></div></div></div>
-      <div class="chart"><h3>Velocidade × tempo</h3><p>Sobe rápido e “satura” perto de 12,2 m/s (44 km/h).</p><div class="legend"><span style="--c:var(--s1)">Bolt (modelo)</span><span style="--c:var(--s2)">Seu experimento</span><span class="dot" style="--c:var(--ink)">Média real em cada 10 m</span></div><div class="fig"><canvas id="c-v"></canvas><div class="tip"></div></div></div>
-      <div class="chart"><h3>Aceleração × tempo</h3><p>Máxima na saída (9,5 m/s², quase 1 g) e tende a zero.</p><div class="legend"><span style="--c:var(--s1)">Bolt (modelo)</span><span style="--c:var(--s2)">Seu experimento</span></div><div class="fig"><canvas id="c-a"></canvas><div class="tip"></div></div></div>
-      <div class="chart"><h3>Forças horizontais × tempo</h3><p>A força motriz é constante; as resistências crescem até igualá-la.</p><div class="legend"><span style="--c:var(--s1)">Força motriz (atrito do chão)</span><span style="--c:var(--s2)">Resistência linear γv</span><span style="--c:var(--s7)">Arrasto do ar σv²</span><span style="--c:var(--s3)">Resultante m·a</span></div><div class="fig"><canvas id="c-f"></canvas><div class="tip"></div></div></div>
+      <div class="chart"><h3>Posição × tempo</h3><div class="mini" role="group" aria-label="Controles da corrida"><button type="button" data-act="play">▶ Correr</button><button type="button" data-act="restart">↺ Reiniciar</button><span class="spdg"><button type="button" data-spd="1" aria-pressed="true">1×</button><button type="button" data-spd="0.5" aria-pressed="false">½×</button><button type="button" data-spd="0.2" aria-pressed="false">câmera lenta</button></span><span class="mt">0,00 s</span></div><p>A curva fica reta quando a velocidade se estabiliza.</p><div class="legend"><span style="--c:var(--s1)">Bolt (modelo)</span><span style="--c:var(--s2)">Seu experimento</span><span class="dot" style="--c:var(--ink)">Parciais reais</span></div><div class="fig"><canvas id="c-x"></canvas><div class="tip"></div></div></div>
+      <div class="chart"><h3>Velocidade × tempo</h3><div class="mini" role="group" aria-label="Controles da corrida"><button type="button" data-act="play">▶ Correr</button><button type="button" data-act="restart">↺ Reiniciar</button><span class="spdg"><button type="button" data-spd="1" aria-pressed="true">1×</button><button type="button" data-spd="0.5" aria-pressed="false">½×</button><button type="button" data-spd="0.2" aria-pressed="false">câmera lenta</button></span><span class="mt">0,00 s</span></div><p>Sobe rápido e “satura” perto de 12,2 m/s (44 km/h).</p><div class="legend"><span style="--c:var(--s1)">Bolt (modelo)</span><span style="--c:var(--s2)">Seu experimento</span><span class="dot" style="--c:var(--ink)">Média real em cada 10 m</span></div><div class="fig"><canvas id="c-v"></canvas><div class="tip"></div></div></div>
+      <div class="chart"><h3>Aceleração × tempo</h3><div class="mini" role="group" aria-label="Controles da corrida"><button type="button" data-act="play">▶ Correr</button><button type="button" data-act="restart">↺ Reiniciar</button><span class="spdg"><button type="button" data-spd="1" aria-pressed="true">1×</button><button type="button" data-spd="0.5" aria-pressed="false">½×</button><button type="button" data-spd="0.2" aria-pressed="false">câmera lenta</button></span><span class="mt">0,00 s</span></div><p>Máxima na saída (9,5 m/s², quase 1 g) e tende a zero.</p><div class="legend"><span style="--c:var(--s1)">Bolt (modelo)</span><span style="--c:var(--s2)">Seu experimento</span></div><div class="fig"><canvas id="c-a"></canvas><div class="tip"></div></div></div>
+      <div class="chart"><h3>Forças horizontais × tempo</h3><div class="mini" role="group" aria-label="Controles da corrida"><button type="button" data-act="play">▶ Correr</button><button type="button" data-act="restart">↺ Reiniciar</button><span class="spdg"><button type="button" data-spd="1" aria-pressed="true">1×</button><button type="button" data-spd="0.5" aria-pressed="false">½×</button><button type="button" data-spd="0.2" aria-pressed="false">câmera lenta</button></span><span class="mt">0,00 s</span></div><p>A força motriz é constante; as resistências crescem até igualá-la.</p><div class="legend"><span style="--c:var(--s1)">Força motriz (atrito do chão)</span><span style="--c:var(--s2)">Resistência linear γv</span><span style="--c:var(--s7)">Arrasto do ar σv²</span><span style="--c:var(--s3)">Resultante m·a</span></div><div class="fig"><canvas id="c-f"></canvas><div class="tip"></div></div></div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="musculos">
+  <div class="wrap">
+    <h2>Os músculos da perna durante os 9,58 s</h2>
+    <p class="txt">A força motriz de 816 N nasce nos músculos. A perna abaixo segue o relógio da corrida: cada músculo fica mais vermelho quanto mais ativo está naquele momento da passada. É um <b>esquema didático</b>: não existe eletromiografia do Bolt; os padrões vêm de estudos de eletromiografia (EMG) em velocistas <cite class="ref" data-ref="howard2018">[4]</cite>.</p>
+    <div class="musgrid">
+      <div class="legfig"><canvas id="leg" aria-label="Perna em vista lateral com ossos e seis grupos musculares que mudam de cor conforme a ativação"></canvas></div>
+      <div>
+<div class="mini" role="group" aria-label="Controles da corrida"><button type="button" data-act="play">▶ Correr</button><button type="button" data-act="restart">↺ Reiniciar</button><span class="spdg"><button type="button" data-spd="1" aria-pressed="true">1×</button><button type="button" data-spd="0.5" aria-pressed="false">½×</button><button type="button" data-spd="0.2" aria-pressed="false">câmera lenta</button></span><span class="mt">0,00 s</span></div>
+        <p style="margin:0;color:var(--mut);font-size:14px">Fase da passada (perna em destaque)</p>
+        <div class="fase" id="m-fase">nos blocos</div>
+        <p id="m-corrida" style="margin:0 0 12px;font-size:15px"></p>
+        <div class="mbars" id="mbars"></div>
+        <p style="font-size:14px;color:var(--mut);margin-top:10px">Intensidade relativa no esquema (0 a 100%), não % de contração máxima. Passadas da perna em destaque até agora: <b id="m-cyc">0</b>.</p>
+      </div>
+    </div>
+    <div class="chart" style="margin-top:16px"><h3>Os 10 segundos de cada músculo</h3><div class="mini" role="group" aria-label="Controles da corrida"><button type="button" data-act="play">▶ Correr</button><button type="button" data-act="restart">↺ Reiniciar</button><span class="spdg"><button type="button" data-spd="1" aria-pressed="true">1×</button><button type="button" data-spd="0.5" aria-pressed="false">½×</button><button type="button" data-spd="0.2" aria-pressed="false">câmera lenta</button></span><span class="mt">0,00 s</span></div><p>Cada faixa é um músculo; cada risco vermelho é uma contração. Repare como os riscos ficam mais curtos e mais juntos quando a velocidade sobe.</p>
+      <div class="heat"><canvas id="c-heat" aria-label="Mapa de calor da ativação de seis músculos ao longo da prova"></canvas></div>
+    </div>
+    <div class="cards" style="margin-top:16px">
+      <article><h3>Aceleração (0 a ~3 s)</h3><p>Contatos com o chão mais longos e corpo inclinado. Glúteo máximo, quadríceps e panturrilha empurram o chão para trás. É a fase da potência útil máxima.</p></article>
+      <article><h3>Velocidade máxima (~5 a 8 s)</h3><p>Contatos curtíssimos. A atividade dos músculos sobe com a velocidade, sobretudo pouco antes e logo depois do contato; em corredores de elite ela chegou a superar 100% da contração voluntária máxima <cite class="ref" data-ref="kyrolainen2005">[5]</cite>.</p></article>
+      <article><h3>Isquiotibiais no fim do balanço</h3><p>Eles freiam a perna que vem à frente e puxam o pé para trás antes do contato. Quem mais ativa o bíceps femoral nesse momento e tem isquiotibiais fortes produz mais força horizontal <cite class="ref" data-ref="morin2015">[6]</cite>. É também o momento de maior risco de lesão.</p></article>
     </div>
   </div>
 </section>
@@ -283,7 +363,7 @@ footer{color:var(--mut);font-size:14px}
       </figure>
       <div class="qfoto">
         <h3>Questão da foto</h3>
-        <p>O placar mostra <b>9,58 s</b>. O tempo de reação registrado foi <b>0,146 s</b> <cite class="ref" data-ref="yamashita2013">(Yamashita, 2013)</cite>, e a velocidade máxima, cerca de <b>12,2 m/s</b>.</p>
+        <p>O placar mostra <b>9,58 s</b>. O tempo de reação registrado foi <b>0,146 s</b> <cite class="ref" data-ref="yamashita2014">[7]</cite>, e a velocidade máxima, cerca de <b>12,2 m/s</b>.</p>
         <ol>
           <li>Qual foi a velocidade média de Bolt na prova, em m/s e em km/h?</li>
           <li>Descontando o tempo de reação, qual foi a média enquanto ele realmente corria?</li>
@@ -321,16 +401,16 @@ footer{color:var(--mut);font-size:14px}
     <h2>De onde veio esse modelo</h2>
     <div class="origem-box">
       <div class="ano">1927</div>
-      <p class="txt"><b>Quem e onde:</b> K. Furusawa, A. V. Hill (Nobel de Fisiologia de 1922) e J. L. Parkinson, publicando na Royal Society de Londres. <b>Problema:</b> entender o que limita a velocidade de um corredor em esforço máximo. <b>Como era antes:</b> o desempenho era descrito por tempos e marcas, sem uma equação de movimento. <b>Marco fundador:</b> eles trataram o velocista como um corpo que, partindo do repouso, exerce força máxima e é freado por uma resistência interna proporcional à velocidade, a “viscosidade” dos músculos <cite class="ref" data-ref="furusawa1927">(Furusawa; Hill; Parkinson, 1927)</cite>. É exatamente o termo γv que aparece no modelo do Bolt.</p>
+      <p class="txt"><b>Quem e onde:</b> K. Furusawa, A. V. Hill (Nobel de Fisiologia de 1922) e J. L. Parkinson, publicando na Royal Society de Londres. <b>Problema:</b> entender o que limita a velocidade de um corredor em esforço máximo. <b>Como era antes:</b> o desempenho era descrito por tempos e marcas, sem uma equação de movimento. <b>Marco fundador:</b> eles trataram o velocista como um corpo que, partindo do repouso, exerce força máxima e é freado por uma resistência interna proporcional à velocidade, a “viscosidade” dos músculos <cite class="ref" data-ref="furusawa1927">[2]</cite>. É exatamente o termo γv que aparece no modelo do Bolt.</p>
       <ol class="timeline">
-        <li><b>1927</b>Equação de movimento do velocista com força máxima e resistência muscular linear <cite class="ref" data-ref="furusawa1927">(Furusawa; Hill; Parkinson, 1927)</cite>.</li>
-        <li><b>1928</b>Hill acrescenta a resistência do ar e estima que ela seja da ordem de 2% a 5% da resistência total em velocidade máxima <cite class="ref" data-ref="hill1928">(Hill, 1928)</cite>.</li>
-        <li><b>1968</b>Jim Hines corre os 100 m em 9,9 s, em Sacramento <cite class="ref" data-ref="hernandezgomez2013">(Hernández Gómez; Marquina; Gómez, 2013)</cite>.</li>
-        <li><b>1973</b>Keller formula uma teoria da corrida competitiva com a 2ª lei de Newton e cálculo de variações <cite class="ref" data-ref="keller1973">(Keller, 1973)</cite>.</li>
-        <li><b>2000</b>Experimentos mostram que velocistas mais rápidos aplicam mais força no chão, e não movem as pernas mais depressa no ar <cite class="ref" data-ref="weyand2000">(Weyand et al., 2000)</cite>.</li>
-        <li><b>2008</b>Bolt faz 9,69 s em Pequim comemorando antes da chegada; físicos de Oslo estimam que poderia ter feito cerca de 9,55 s <cite class="ref" data-ref="eriksen2009">(Eriksen et al., 2009)</cite>.</li>
-        <li><b>2009</b>Berlim: 9,58 s. Um laser registra a velocidade continuamente durante a final <cite class="ref" data-ref="graubner2011">(Graubner; Nixdorf, 2011)</cite>.</li>
-        <li><b>2010–2013</b>Pesquisadores brasileiros e mexicanos ajustam modelos às duas corridas e calculam força, potência e energia <cite class="ref" data-ref="helene2010">(Helene; Yamashita, 2010)</cite> <cite class="ref" data-ref="yamashita2013">(Yamashita, 2013)</cite> <cite class="ref" data-ref="hernandezgomez2013">(Hernández Gómez; Marquina; Gómez, 2013)</cite>.</li>
+        <li><b>1927</b>Equação de movimento do velocista com força máxima e resistência muscular linear <cite class="ref" data-ref="furusawa1927">[2]</cite>.</li>
+        <li><b>1928</b>Hill acrescenta a resistência do ar e estima que ela seja da ordem de 2% a 5% da resistência total em velocidade máxima <cite class="ref" data-ref="hill1928">[8]</cite>.</li>
+        <li><b>1968</b>Jim Hines corre os 100 m em 9,9 s, em Sacramento <cite class="ref" data-ref="hernandezgomez2013">[1]</cite>.</li>
+        <li><b>1973</b>Keller formula uma teoria da corrida competitiva com a 2ª lei de Newton e cálculo de variações <cite class="ref" data-ref="keller1973">[9]</cite>.</li>
+        <li><b>2000</b>Experimentos mostram que velocistas mais rápidos aplicam mais força no chão, e não movem as pernas mais depressa no ar <cite class="ref" data-ref="weyand2000">[10]</cite>.</li>
+        <li><b>2008</b>Bolt faz 9,69 s em Pequim comemorando antes da chegada; físicos de Oslo estimam que poderia ter feito cerca de 9,55 s <cite class="ref" data-ref="eriksen2009">[11]</cite>.</li>
+        <li><b>2009</b>Berlim: 9,58 s. Um laser registra a velocidade continuamente durante a final <cite class="ref" data-ref="graubner2011">[3]</cite>.</li>
+        <li><b>2010–2014</b>Pesquisadores brasileiros e mexicanos ajustam modelos às duas corridas e calculam força, potência e energia <cite class="ref" data-ref="helene2010">[12]</cite> <cite class="ref" data-ref="yamashita2014">[7]</cite> <cite class="ref" data-ref="hernandezgomez2013">[1]</cite>.</li>
       </ol>
     </div>
   </div>
@@ -341,29 +421,30 @@ footer{color:var(--mut);font-size:14px}
     <h2>Conceitos, com os números da final</h2>
     <div class="cards conceitos">
       <article class="conceito"><h3>Força motriz = atrito estático</h3>
-        <p>O pé empurra o chão para trás; pela 3ª lei de Newton, o chão empurra o atleta para a frente. Como o pé não escorrega, essa força horizontal é de <b>atrito estático</b>. No modelo ela vale F₀ ≈ 815,8 N e é constante, perto do peso do atleta, 842,8 N <cite class="ref" data-ref="hernandezgomez2013">(Hernández Gómez; Marquina; Gómez, 2013)</cite>.</p>
+        <p>O pé empurra o chão para trás; pela 3ª lei de Newton, o chão empurra o atleta para a frente. Como o pé não escorrega, essa força horizontal é de <b>atrito estático</b>. No modelo ela vale F₀ ≈ 815,8 N e é constante, perto do peso do atleta, 842,8 N <cite class="ref" data-ref="hernandezgomez2013">[1]</cite>.</p>
         <p><small>Analogia: tentar arrancar correndo de meia num piso encerado. Sem atrito, não há empurrão.</small></p>
         <p><small><b>Não confunda:</b> a força muscular é interna; sozinha ela não acelera o centro de massa. Quem acelera é a força externa do chão.</small></p></article>
       <article class="conceito"><h3>Quanto atrito é preciso</h3>
-        <p>Para não escorregar, a força horizontal precisa caber em μ·N. Com N médio ≈ peso: <span class="formula">μ ≥ F₀ / mg ≈ 0,97</span>. Sapatilhas com pregos existem para isso. Além da quantidade, conta a <b>direção</b>: aplicar mais força na horizontal se correlaciona com o desempenho nos 100 m <cite class="ref" data-ref="morin2011">(Morin; Edouard; Samozino, 2011)</cite>.</p>
+        <p>Para não escorregar, a força horizontal precisa caber em μ·N. Com N médio ≈ peso: <span class="formula">μ ≥ F₀ / mg ≈ 0,97</span>. Sapatilhas com pregos existem para isso. Além da quantidade, conta a <b>direção</b>: aplicar mais força na horizontal se correlaciona com o desempenho nos 100 m <cite class="ref" data-ref="morin2011">[13]</cite>.</p>
         <p><small>Analogia: um carro de arrancada não ganha nada com motor maior se os pneus patinam.</small></p></article>
       <article class="conceito"><h3>2ª lei com resistências</h3>
         <p><span class="formula">m·dv/dt = F₀ − γv − σv²</span></p>
-        <p>Com m = 86 kg, γ = 59,7 kg/s e σ = 0,6 kg/m, o ajuste à posição de Bolt teve R² = 0,999. Na largada (v = 0), a = F₀/m ≈ 9,5 m/s² <cite class="ref" data-ref="hernandezgomez2013">(Hernández Gómez; Marquina; Gómez, 2013)</cite>.</p>
+        <p>Com m = 86 kg, γ = 59,7 kg/s e σ = 0,6 kg/m, o ajuste à posição de Bolt teve R² = 0,999. Na largada (v = 0), a = F₀/m ≈ 9,5 m/s² <cite class="ref" data-ref="hernandezgomez2013">[1]</cite>.</p>
+        <p>Os autores supõem F₀ constante, apoiados no fato de o tempo de Bolt nos 200 m ser quase o dobro do tempo nos 100 m; é essa hipótese que permite resolver a equação de forma exata <cite class="ref" data-ref="hernandezgomez2013">[1]</cite>. <a href="#apendice">Ver a resolução no apêndice ↓</a></p>
         <p><small><b>Não confunda:</b> força constante não significa aceleração constante; a resultante muda porque as resistências mudam.</small></p></article>
       <article class="conceito"><h3>Duas resistências</h3>
-        <p><b>γv (linear):</b> no artigo entra como parte do arrasto; historicamente corresponde à resistência interna dos músculos de Hill. <b>σv² (quadrática):</b> arrasto do ar, σ = ½ρC<sub>d</sub>A, com ρ = 1,215 kg/m³, A = 0,8 m² e C<sub>d</sub> = 1,2. Em velocidade máxima: γv ≈ 725,6 N e σv² ≈ 90,2 N, ou seja, o ar responde por ~11% da resistência <cite class="ref" data-ref="hernandezgomez2013">(Hernández Gómez; Marquina; Gómez, 2013)</cite>.</p>
+        <p><b>γv (linear):</b> no artigo entra como parte do arrasto; historicamente corresponde à resistência interna dos músculos de Hill. <b>σv² (quadrática):</b> arrasto do ar, σ = ½ρC<sub>d</sub>A, com ρ = 1,215 kg/m³, A = 0,8 m² e C<sub>d</sub> = 1,2. Em velocidade máxima: γv ≈ 725,6 N e σv² ≈ 90,2 N, ou seja, o ar responde por ~11% da resistência <cite class="ref" data-ref="hernandezgomez2013">[1]</cite>.</p>
         <p><small>Analogia: pedalar contra um freio da própria bicicleta (linear) e contra o vento (quadrático).</small></p></article>
       <article class="conceito"><h3>Velocidade terminal</h3>
-        <p>Quando F₀ = γv + σv², a resultante é zero e a velocidade para de crescer: v<sub>T</sub> ≈ 12,2 m/s. Na segunda metade da prova, Bolt correu a ~12,15 m/s, cerca de 99% da máxima <cite class="ref" data-ref="hernandezgomez2013">(Hernández Gómez; Marquina; Gómez, 2013)</cite>.</p>
+        <p>Quando F₀ = γv + σv², a resultante é zero e a velocidade para de crescer: v<sub>T</sub> ≈ 12,2 m/s. Na segunda metade da prova, Bolt correu a ~12,15 m/s, cerca de 99% da máxima <cite class="ref" data-ref="hernandezgomez2013">[1]</cite>.</p>
         <p><small>Analogia: o paraquedista que para de acelerar quando o ar equilibra o peso.</small></p></article>
       <article class="conceito"><h3>Potência útil: pico no início</h3>
         <p><span class="formula">P = F<sub>res</sub>·v = (F₀ − γv − σv²)·v</span></p>
-        <p>É o produto de algo que <b>cai</b> (a resultante) por algo que <b>sobe</b> (a velocidade). O máximo fica no meio: P<sub>máx</sub> = 2.619,5 W (~3,5 hp), 0,89 s após a saída, quando v = 6,24 m/s, metade da velocidade máxima <cite class="ref" data-ref="hernandezgomez2013">(Hernández Gómez; Marquina; Gómez, 2013)</cite>.</p>
+        <p>É o produto de algo que <b>cai</b> (a resultante) por algo que <b>sobe</b> (a velocidade). O máximo fica no meio: P<sub>máx</sub> = 2.619,5 W (~3,5 hp), 0,89 s após a saída, quando v = 6,24 m/s, metade da velocidade máxima <cite class="ref" data-ref="hernandezgomez2013">[1]</cite>.</p>
         <p><small><b>Não confunda:</b> a potência gasta para vencer as resistências (F₀·v) continua alta; o que cai é a parte que ainda aumenta a energia cinética.</small></p></article>
       <article class="conceito"><h3>Energia e rendimento</h3>
-        <p>Trabalho da força motriz em 100 m: W = F₀·d = 81,58 kJ. Energia cinética final: ½mv² = 6,36 kJ, só <b>7,79%</b>. Os outros 75,22 kJ (92,21%) foram dissipados pelas resistências <cite class="ref" data-ref="hernandezgomez2013">(Hernández Gómez; Marquina; Gómez, 2013)</cite>.</p>
-        <p><small>Para comparar: no modelo de Yamashita (2013), com outra função v(t), a energia mecânica total sai ~11,5 kJ, porque ele contabiliza só energia cinética, arrasto do ar e um termo constante.</small></p></article>
+        <p>Trabalho da força motriz em 100 m: W = F₀·d = 81,58 kJ. Energia cinética final: ½mv² = 6,36 kJ, só <b>7,79%</b>. Os outros 75,22 kJ (92,21%) foram dissipados pelas resistências <cite class="ref" data-ref="hernandezgomez2013">[1]</cite>.</p>
+        <p><small>Para comparar: no modelo de Yamashita <cite class="ref" data-ref="yamashita2014">[7]</cite>, com outra função v(t), a energia mecânica total sai ~11,5 kJ, porque ele contabiliza só energia cinética, arrasto do ar e um termo constante.</small></p></article>
     </div>
   </div>
 </section>
@@ -374,7 +455,7 @@ footer{color:var(--mut);font-size:14px}
     <div class="cards">
       <article class="exemplo"><h3>Largada no molhado</h3><p>Em grama molhada (μ ≈ 0,35, ilustrativo) a força máxima disponível é ~295 N, um terço do que Bolt usou. Teste no laboratório: a aceleração inicial cai para ~3,4 m/s² e o tempo passa de 16 s, mesmo com as mesmas pernas.</p></article>
       <article class="exemplo"><h3>Arrancada de carro ou bicicleta</h3><p>A mesma conta vale para qualquer veículo com força de tração limitada e resistências que crescem com v: a potência que acelera é máxima numa velocidade intermediária, não no repouso nem no máximo.</p></article>
-      <article class="exemplo"><h3>Vento e homologação de recordes</h3><p>Tempos com vento a favor acima de 2 m/s não valem como recorde <cite class="ref" data-ref="yamashita2013">(Yamashita, 2013)</cite>. O modelo de Hernández Gómez estima 9,68 s sem vento, 9,58 s com 0,9 m/s e 9,46 s com 2 m/s <cite class="ref" data-ref="hernandezgomez2013">(Hernández Gómez; Marquina; Gómez, 2013)</cite>. Mova o vento no laboratório e compare.</p></article>
+      <article class="exemplo"><h3>Vento e homologação de recordes</h3><p>Tempos com vento a favor acima de 2 m/s não valem como recorde <cite class="ref" data-ref="yamashita2014">[7]</cite>. O modelo de Hernández Gómez estima 9,68 s sem vento, 9,58 s com 0,9 m/s e 9,46 s com 2 m/s <cite class="ref" data-ref="hernandezgomez2013">[1]</cite>. Mova o vento no laboratório e compare.</p></article>
     </div>
   </div>
 </section>
@@ -383,10 +464,10 @@ footer{color:var(--mut);font-size:14px}
   <div class="wrap">
     <h2>Casos de referência</h2>
     <div class="cards">
-      <article class="caso" data-escopo="nacional"><h3>Brasil · Pequim × Berlim (USP/Unesp)</h3><p><b>Contexto:</b> Bolt bateu o recorde em 2008 e de novo em 2009. <b>O que foi feito:</b> Helene e Yamashita ajustaram v(t) aos parciais oficiais das duas provas e calcularam força, potência e energia <cite class="ref" data-ref="helene2010">(Helene; Yamashita, 2010)</cite>. <b>Resultado:</b> potência máxima de 2.934 W em Pequim e 2.827 W em Berlim; energia de 11.611 J e 11.531 J <cite class="ref" data-ref="yamashita2013">(Yamashita, 2013)</cite>. <b>Lição:</b> o tempo menor de Berlim não veio de mais potência.</p></article>
-      <article class="caso" data-escopo="nacional"><h3>Brasil · Fadiga e metabolismo</h3><p><b>Contexto:</b> o modelo de Yamashita inclui um termo linear que faz a velocidade cair no fim. <b>Explicação:</b> em esforço máximo o velocista depende de vias anaeróbicas que duram pouco mais de 5 s, e a fadiga explica a desaceleração final <cite class="ref" data-ref="yamashita2013">(Yamashita, 2013)</cite>. <b>Lição:</b> o modelo de força constante de Hernández Gómez não tem fadiga, por isso só vale para provas curtas.</p></article>
-      <article class="caso" data-escopo="internacional"><h3>Noruega · E se ele não comemorasse?</h3><p><b>Contexto:</b> em Pequim Bolt abriu os braços antes da linha. <b>O que foi feito:</b> astrofísicos de Oslo mediram a posição dele quadro a quadro e extrapolaram os 2 s finais. <b>Resultado:</b> cerca de 9,55 s, se mantivesse 0,5 m/s² a mais que o segundo colocado <cite class="ref" data-ref="eriksen2009">(Eriksen et al., 2009)</cite>. <b>Lição:</b> a previsão de um décimo a menos se confirmou em Berlim <cite class="ref" data-ref="helene2010">(Helene; Yamashita, 2010)</cite>.</p></article>
-      <article class="caso" data-escopo="internacional"><h3>México · Força constante e dois arrastos (UNAM)</h3><p><b>Contexto:</b> dados de posição e velocidade a cada 0,1 s da final de Berlim. <b>O que foi feito:</b> ajuste de x(t) com força constante e arrasto linear + quadrático. <b>Resultado:</b> F₀ ≈ 816 N, P<sub>máx</sub> ≈ 2,6 kW e 92% da energia dissipada <cite class="ref" data-ref="hernandezgomez2013">(Hernández Gómez; Marquina; Gómez, 2013)</cite>. <b>Lição:</b> é o modelo que move esta página.</p></article>
+      <article class="caso" data-escopo="nacional"><h3>Brasil · Pequim × Berlim (USP/Unesp)</h3><p><b>Contexto:</b> Bolt bateu o recorde em 2008 e de novo em 2009. <b>O que foi feito:</b> Helene e Yamashita ajustaram v(t) aos parciais oficiais das duas provas e calcularam força, potência e energia <cite class="ref" data-ref="helene2010">[12]</cite>. <b>Resultado:</b> potência máxima de 2.934 W em Pequim e 2.827 W em Berlim; energia de 11.611 J e 11.531 J <cite class="ref" data-ref="yamashita2014">[7]</cite>. <b>Lição:</b> o tempo menor de Berlim não veio de mais potência.</p></article>
+      <article class="caso" data-escopo="nacional"><h3>Brasil · Fadiga e metabolismo</h3><p><b>Contexto:</b> o modelo de Yamashita inclui um termo linear que faz a velocidade cair no fim. <b>Explicação:</b> em esforço máximo o velocista depende de vias anaeróbicas que duram pouco mais de 5 s, e a fadiga explica a desaceleração final <cite class="ref" data-ref="yamashita2014">[7]</cite>. <b>Lição:</b> o modelo de força constante de Hernández Gómez não tem fadiga, por isso só vale para provas curtas.</p></article>
+      <article class="caso" data-escopo="internacional"><h3>Noruega · E se ele não comemorasse?</h3><p><b>Contexto:</b> em Pequim Bolt abriu os braços antes da linha. <b>O que foi feito:</b> astrofísicos de Oslo mediram a posição dele quadro a quadro e extrapolaram os 2 s finais. <b>Resultado:</b> cerca de 9,55 s, se mantivesse 0,5 m/s² a mais que o segundo colocado <cite class="ref" data-ref="eriksen2009">[11]</cite>. <b>Lição:</b> a previsão de um décimo a menos se confirmou em Berlim <cite class="ref" data-ref="helene2010">[12]</cite>.</p></article>
+      <article class="caso" data-escopo="internacional"><h3>México · Força constante e dois arrastos (UNAM)</h3><p><b>Contexto:</b> dados de posição e velocidade a cada 0,1 s da final de Berlim. <b>O que foi feito:</b> ajuste de x(t) com força constante e arrasto linear + quadrático. <b>Resultado:</b> F₀ ≈ 816 N, P<sub>máx</sub> ≈ 2,6 kW e 92% da energia dissipada <cite class="ref" data-ref="hernandezgomez2013">[1]</cite>. <b>Lição:</b> é o modelo que move esta página.</p></article>
     </div>
   </div>
 </section>
@@ -395,9 +476,9 @@ footer{color:var(--mut);font-size:14px}
   <div class="wrap txt">
     <h2>Mitos × fatos</h2>
     <div class="mito"><div><b>Mito</b>O atrito só atrapalha o corredor.</div><div><b>Fato</b>O atrito estático do chão é a própria força que acelera o atleta. Sem ele, não há corrida (teste o gelo no laboratório).</div></div>
-    <div class="mito"><div><b>Mito</b>Os mais rápidos simplesmente mexem as pernas mais depressa.</div><div><b>Fato</b>O tempo de reposicionar a perna é parecido entre corredores lentos e rápidos; os rápidos aplicam mais força no chão <cite class="ref" data-ref="weyand2000">(Weyand et al., 2000)</cite>.</div></div>
-    <div class="mito"><div><b>Mito</b>A potência é máxima quando a velocidade é máxima.</div><div><b>Fato</b>A potência útil é máxima a ~6,2 m/s, cerca de metade da velocidade máxima; em v<sub>T</sub> ela é zero <cite class="ref" data-ref="hernandezgomez2013">(Hernández Gómez; Marquina; Gómez, 2013)</cite>.</div></div>
-    <div class="mito"><div><b>Mito</b>Quase toda a energia do atleta vira velocidade.</div><div><b>Fato</b>Menos de 8% do trabalho da força motriz termina como energia cinética <cite class="ref" data-ref="hernandezgomez2013">(Hernández Gómez; Marquina; Gómez, 2013)</cite>.</div></div>
+    <div class="mito"><div><b>Mito</b>Os mais rápidos simplesmente mexem as pernas mais depressa.</div><div><b>Fato</b>O tempo de reposicionar a perna é parecido entre corredores lentos e rápidos; os rápidos aplicam mais força no chão <cite class="ref" data-ref="weyand2000">[10]</cite>.</div></div>
+    <div class="mito"><div><b>Mito</b>A potência é máxima quando a velocidade é máxima.</div><div><b>Fato</b>A potência útil é máxima a ~6,2 m/s, cerca de metade da velocidade máxima; em v<sub>T</sub> ela é zero <cite class="ref" data-ref="hernandezgomez2013">[1]</cite>.</div></div>
+    <div class="mito"><div><b>Mito</b>Quase toda a energia do atleta vira velocidade.</div><div><b>Fato</b>Menos de 8% do trabalho da força motriz termina como energia cinética <cite class="ref" data-ref="hernandezgomez2013">[1]</cite>.</div></div>
   </div>
 </section>
 
@@ -431,7 +512,7 @@ footer{color:var(--mut);font-size:14px}
 </section>
 <script type="application/json" id="quiz-data">
 [
-{"nivel":"Lembrar","p":"Segundo o modelo de Hernández Gómez, Marquina e Gómez (2013), qual foi a potência máxima de Bolt em Berlim?","alts":["815,8 W","842,8 W","9.900 W","2.619,5 W"],"c":3,"exp":"P máx = 2.619,5 W (~3,5 hp), 0,89 s após a saída. 815,8 N é a força motriz (em newtons, não watts) e 842,8 N é o peso."},
+{"nivel":"Lembrar","p":"Segundo o modelo de Hernández Gómez, Marquina e Gómez [1], qual foi a potência máxima de Bolt em Berlim?","alts":["815,8 W","842,8 W","9.900 W","2.619,5 W"],"c":3,"exp":"P máx = 2.619,5 W (~3,5 hp), 0,89 s após a saída. 815,8 N é a força motriz (em newtons, não watts) e 842,8 N é o peso."},
 {"nivel":"Compreender","p":"Qual força externa empurra o velocista para a frente?","alts":["O atrito estático do chão sobre o pé","A força muscular das pernas","A força normal do chão","O peso do atleta inclinado para a frente"],"c":0,"exp":"A força muscular é interna ao sistema. O pé empurra o chão para trás e o chão reage para a frente por atrito estático. A normal é vertical, não acelera na horizontal."},
 {"nivel":"Compreender","p":"No modelo, a força motriz F₀ é constante. Por que, mesmo assim, a potência útil m·a·v tem um pico perto de 0,9 s e depois cai?","alts":["Porque F₀ diminui com a fadiga","Porque o ar fica mais denso ao longo da prova","Porque é o produto de uma resultante que cai por uma velocidade que sobe","Porque a massa do atleta muda"],"c":2,"exp":"P = (F₀ − γv − σv²)·v. No início v ≈ 0; no fim a resultante ≈ 0. O máximo fica no meio, em v ≈ 6,24 m/s. Fadiga não está neste modelo."},
 {"nivel":"Aplicar","p":"Com m = 86 kg e F₀ = 815,8 N, qual a aceleração no instante da saída (v = 0)?","alts":["9,5 m/s²","9,8 m/s²","12,2 m/s²","0,97 m/s²"],"c":0,"exp":"Em v = 0 as resistências são nulas: a = 815,8/86 ≈ 9,5 m/s². 9,8 m/s² é g; 12,2 é a velocidade terminal (m/s); 0,97 é a razão F₀/peso."},
@@ -458,24 +539,88 @@ footer{color:var(--mut);font-size:14px}
 <section class="band" id="referencias" style="background:var(--card)">
   <div class="wrap txt">
     <h2>Referências</h2>
-    <ul>
-      <li id="eriksen2009">ERIKSEN, H. K. et al. How fast could Usain Bolt have run? A dynamical study. <strong>American Journal of Physics</strong>, v. 77, n. 3, p. 224-228, 2009. DOI: 10.1119/1.3033168.</li>
-      <li id="furusawa1927">FURUSAWA, K.; HILL, A. V.; PARKINSON, J. L. The dynamics of “sprint” running. <strong>Proceedings of the Royal Society of London. Series B</strong>, v. 102, n. 713, p. 29-42, 1927. DOI: 10.1098/rspb.1927.0035.</li>
-      <li id="graubner2011">GRAUBNER, R.; NIXDORF, E. Biomechanical analysis of the sprint and hurdles events at the 2009 IAAF World Championships in Athletics. <strong>New Studies in Athletics</strong>, v. 26, n. 1/2, p. 19-53, 2011.</li>
-      <li id="helene2010">HELENE, O.; YAMASHITA, M. T. The force, power, and energy of the 100 meter sprint. <strong>American Journal of Physics</strong>, v. 78, n. 3, p. 307-309, 2010. DOI: 10.1119/1.3274162.</li>
-      <li id="hernandezgomez2013">HERNÁNDEZ GÓMEZ, J. J.; MARQUINA, V.; GÓMEZ, R. W. On the performance of Usain Bolt in the 100 m sprint. <strong>European Journal of Physics</strong>, v. 34, n. 5, p. 1227-1233, 2013. DOI: 10.1088/0143-0807/34/5/1227. Disponível em: <a href="https://arxiv.org/abs/1305.3947">arxiv.org/abs/1305.3947</a>. Acesso em: 3 dez. 2026.</li>
-      <li id="hill1928">HILL, A. V. The air-resistance to a runner. <strong>Proceedings of the Royal Society of London. Series B</strong>, v. 102, n. 718, p. 380-385, 1928. DOI: 10.1098/rspb.1928.0012.</li>
-      <li id="keller1973">KELLER, J. B. A theory of competitive running. <strong>Physics Today</strong>, v. 26, n. 9, p. 42, 1973.</li>
-      <li id="morin2011">MORIN, J.-B.; EDOUARD, P.; SAMOZINO, P. Technical ability of force application as a determinant factor of sprint performance. <strong>Medicine &amp; Science in Sports &amp; Exercise</strong>, v. 43, n. 9, p. 1680-1688, 2011. DOI: 10.1249/MSS.0b013e318216ea37.</li>
-      <li id="weyand2000">WEYAND, P. G. et al. Faster top running speeds are achieved with greater ground forces not more rapid leg movements. <strong>Journal of Applied Physiology</strong>, v. 89, n. 5, p. 1991-1999, 2000. DOI: 10.1152/jappl.2000.89.5.1991.</li>
-      <li id="yamashita2013">YAMASHITA, M. T. Uma breve análise da física da corrida de 100 metros rasos. <strong>Revista da Biologia</strong>, v. 11, n. 1, p. 8-11, 2013. DOI: 10.7594/revbio.11.01.02. Disponível em: <a href="https://revistas.usp.br/revbiologia/article/view/109093">revistas.usp.br</a>. Acesso em: 3 dez. 2026.</li>
-    </ul>
+    <p style="font-size:15px;color:var(--mut)">Sistema numérico (ABNT NBR 10520): os números entre colchetes no texto remetem a esta lista, na ordem em que cada obra aparece pela primeira vez.</p>
+    <ol class="refs">
+      <li id="hernandezgomez2013"><b>[1]</b> HERNÁNDEZ GÓMEZ, J. J.; MARQUINA, V.; GÓMEZ, R. W. On the performance of Usain Bolt in the 100 m sprint. <strong>European Journal of Physics</strong>, v. 34, n. 5, p. 1227-1233, 2013. DOI: 10.1088/0143-0807/34/5/1227. Disponível em: <a href="https://arxiv.org/abs/1305.3947">arxiv.org/abs/1305.3947</a>. Acesso em: 3 dez. 2026.</li>
+      <li id="furusawa1927"><b>[2]</b> FURUSAWA, K.; HILL, A. V.; PARKINSON, J. L. The dynamics of “sprint” running. <strong>Proceedings of the Royal Society of London. Series B</strong>, v. 102, n. 713, p. 29-42, 1927. DOI: 10.1098/rspb.1927.0035.</li>
+      <li id="graubner2011"><b>[3]</b> GRAUBNER, R.; NIXDORF, E. Biomechanical analysis of the sprint and hurdles events at the 2009 IAAF World Championships in Athletics. <strong>New Studies in Athletics</strong>, v. 26, n. 1/2, p. 19-53, 2011.</li>
+      <li id="howard2018"><b>[4]</b> HOWARD, R. M.; CONWAY, R.; HARRISON, A. J. Muscle activity in sprinting: a review. <strong>Sports Biomechanics</strong>, v. 17, n. 1, p. 1-17, 2018. DOI: 10.1080/14763141.2016.1252790.</li>
+      <li id="kyrolainen2005"><b>[5]</b> KYRÖLÄINEN, H.; AVELA, J.; KOMI, P. V. Changes in muscle activity with increasing running speed. <strong>Journal of Sports Sciences</strong>, v. 23, n. 10, p. 1101-1109, 2005. DOI: 10.1080/02640410400021575.</li>
+      <li id="morin2015"><b>[6]</b> MORIN, J.-B. et al. Sprint acceleration mechanics: the major role of hamstrings in horizontal force production. <strong>Frontiers in Physiology</strong>, v. 6, art. 404, 2015. DOI: 10.3389/fphys.2015.00404.</li>
+      <li id="yamashita2014"><b>[7]</b> YAMASHITA, M. T. Uma breve análise da física da corrida de 100 metros rasos. <strong>Revista da Biologia</strong>, v. 11, n. 1, p. 8-11, 2014. DOI: 10.7594/revbio.11.01.02. Disponível em: <a href="https://revistas.usp.br/revbiologia/article/view/109093">revistas.usp.br</a>. Acesso em: 3 dez. 2026.</li>
+      <li id="hill1928"><b>[8]</b> HILL, A. V. The air-resistance to a runner. <strong>Proceedings of the Royal Society of London. Series B</strong>, v. 102, n. 718, p. 380-385, 1928. DOI: 10.1098/rspb.1928.0012.</li>
+      <li id="keller1973"><b>[9]</b> KELLER, J. B. A theory of competitive running. <strong>Physics Today</strong>, v. 26, n. 9, p. 43-47, 1973. DOI: 10.1063/1.3128231.</li>
+      <li id="weyand2000"><b>[10]</b> WEYAND, P. G.; STERNLIGHT, D. B.; BELLIZZI, M. J.; WRIGHT, S. Faster top running speeds are achieved with greater ground forces not more rapid leg movements. <strong>Journal of Applied Physiology</strong>, v. 89, n. 5, p. 1991-1999, 2000. DOI: 10.1152/jappl.2000.89.5.1991.</li>
+      <li id="eriksen2009"><b>[11]</b> ERIKSEN, H. K.; KRISTIANSEN, J. R.; LANGANGEN, Ø.; WEHUS, I. K. How fast could Usain Bolt have run? A dynamical study. <strong>American Journal of Physics</strong>, v. 77, n. 3, p. 224-228, 2009. DOI: 10.1119/1.3033168.</li>
+      <li id="helene2010"><b>[12]</b> HELENE, O.; YAMASHITA, M. T. The force, power, and energy of the 100 meter sprint. <strong>American Journal of Physics</strong>, v. 78, n. 3, p. 307-309, 2010. DOI: 10.1119/1.3274162.</li>
+      <li id="morin2011"><b>[13]</b> MORIN, J.-B.; EDOUARD, P.; SAMOZINO, P. Technical ability of force application as a determinant factor of sprint performance. <strong>Medicine &amp; Science in Sports &amp; Exercise</strong>, v. 43, n. 9, p. 1680-1688, 2011. DOI: 10.1249/MSS.0b013e318216ea37.</li>
+    </ol>
   </div>
 </section>
 <section class="band" id="creditos">
-  <div class="wrap txt"><footer>Créditos: logotipos da Universidade Federal de Pelotas e do Centro de Engenharias (CEng/UFPel). Fotografia de Berlim 2009: Mark Dadswell/Getty Images, localizada na reportagem do ge de 15 jul. 2022 (<a href="https://ge.globo.com/olympicchannel/noticia/2022/07/15/de-owens-a-bolt-a-evolucao-do-recorde-mundial-dos-100m.ghtml">link</a>), usada para fins didáticos. As demais figuras (pista, corredor, diagrama de corpo livre, gráficos e mapa) são desenhadas por código a partir das equações e dos dados citados; nenhuma imagem externa. O tempo de reação usado no modelo é 0,142 s, como no artigo de referência; os registros oficiais citados por Yamashita (2013) indicam 0,146 s. Os coeficientes de atrito das superfícies são ordens de grandeza para fins didáticos.</footer></div>
+  <div class="wrap txt"><footer>Créditos: logotipos da Universidade Federal de Pelotas, do Centro de Engenharias (CEng/UFPel), do projeto Amor-à-Pele (FE-UFPel) e do PET-Saúde. Fotografia de Berlim 2009: Mark Dadswell/Getty Images, localizada na reportagem do ge de 15 jul. 2022 (<a href="https://ge.globo.com/olympicchannel/noticia/2022/07/15/de-owens-a-bolt-a-evolucao-do-recorde-mundial-dos-100m.ghtml">link</a>), usada para fins didáticos. As demais figuras (pista, corredor, diagrama de corpo livre, gráficos e mapa) são desenhadas por código a partir das equações e dos dados citados; nenhuma imagem externa. O tempo de reação usado no modelo é 0,142 s, como no artigo de referência; os registros oficiais citados por Yamashita [7] indicam 0,146 s. Os coeficientes de atrito das superfícies são ordens de grandeza para fins didáticos.</footer></div>
 </section>
 </main>
+<footer class="sitefoot">
+  <div class="wrap">
+    <p>Material didático da disciplina <b>15000280 Fenômeno de Transportes</b> · Prof. Alejandro Martins · Centro de Engenharias (CEng) · Universidade Federal de Pelotas.</p>
+    <div class="footlogos"><img src="img/logo-ufpel.png" alt="Logotipo da Universidade Federal de Pelotas"><img src="img/logo-ceng.png" alt="Logotipo do Centro de Engenharias da UFPel"><img src="img/logo-amor-a-pele-pet.png" alt="Logotipos do projeto Amor-à-Pele (FE-UFPel) e do PET-Saúde"></div>
+  </div>
+</footer>
+<aside class="band apendice" id="apendice" aria-label="Apêndice">
+  <div class="wrap txt">
+    <p class="apx">Apêndice · fora do roteiro principal</p>
+    <h2>Como se resolve a equação de movimento do Bolt</h2>
+    <p>Este quadro mostra, passo a passo, o caminho matemático por trás do modelo de Hernández Gómez, Marquina e Gómez <cite class="ref" data-ref="hernandezgomez2013">[1]</cite>. Duas escolhas tornam o problema solúvel de forma exata: a <b>força de arrasto aproximada por uma série de Taylor</b> e a <b>força motriz F₀ constante</b>.</p>
+
+    <h3>1 · A força de arrasto vira um polinômio (série de Taylor)</h3>
+    <p>A força que freia o corredor, D(v), é uma função desconhecida da velocidade. Os autores a expandem em série de Taylor em torno de v = 0:</p>
+    <div class="eq">D(v) = D(0) + D′(0)·v + <span class="fr"><span>D″(0)</span><span>2</span></span>·v² + <span class="fr"><span>D‴(0)</span><span>6</span></span>·v³ + …</div>
+    <p>Parado, não há arrasto: D(0) = 0. Para velocidades relativamente pequenas, eles mantêm só os termos de 1ª e 2ª ordem <cite class="ref" data-ref="hernandezgomez2013">[1]</cite>:</p>
+    <div class="eq">D(v) ≈ γ v + σ v²,&nbsp;&nbsp; com γ = D′(0) e σ = <span class="fr"><span>D″(0)</span><span>2</span></span></div>
+    <p class="nota">A série de Taylor entra aqui, para dar forma à força. Ela não é usada para resolver a equação: a solução abaixo é exata.</p>
+
+    <h3>2 · A hipótese de F₀ constante</h3>
+    <p>A hipótese principal do artigo é que, nos 100 m, Bolt consegue desenvolver uma força horizontal F₀ constante durante toda a prova. Os autores se apoiam no fato de que o tempo de Bolt nos 200 m é quase o dobro do tempo nos 100 m. Depois, ao calcular F₀ a partir dos dados, chegam a uma média de cerca de 818 N, com exceção dos primeiros décimos de segundo, quando ele empurra os blocos <cite class="ref" data-ref="hernandezgomez2013">[1]</cite>.</p>
+    <p>É essa hipótese que simplifica tudo. Com F₀, γ e σ constantes, a 2ª lei de Newton vira uma equação diferencial de coeficientes constantes, que se resolve por separação de variáveis. Se a força variasse no tempo (fadiga, por exemplo), em geral não haveria fórmula fechada e seria preciso integrar numericamente. Por isso o próprio artigo avisa que o modelo vale só para provas curtas.</p>
+    <div class="eq">m <span class="fr"><span>dv</span><span>dt</span></span> = F₀ − γ v − σ v²</div>
+
+    <h3>3 · Fatorar o lado direito</h3>
+    <p>O lado direito é um polinômio de 2º grau em v. Suas raízes são v = B (positiva) e v = −A (negativa):</p>
+    <div class="eq">B = <span class="fr"><span>−γ + √(γ² + 4σF₀)</span><span>2σ</span></span>,&nbsp;&nbsp; A = <span class="fr"><span>γ + √(γ² + 4σF₀)</span><span>2σ</span></span></div>
+    <div class="eq">F₀ − γ v − σ v² = σ (B − v)(A + v)</div>
+
+    <h3>4 · Separar as variáveis e usar frações parciais</h3>
+    <div class="eq"><span class="fr"><span>m dv</span><span>σ (B − v)(A + v)</span></span> = dt</div>
+    <div class="eq"><span class="fr"><span>1</span><span>(B − v)(A + v)</span></span> = <span class="fr"><span>1</span><span>A + B</span></span> [ <span class="fr"><span>1</span><span>B − v</span></span> + <span class="fr"><span>1</span><span>A + v</span></span> ]</div>
+    <p>Integrando de v = 0 (largada) até v, e de t = 0 até t:</p>
+    <div class="eq"><span class="fr"><span>m</span><span>σ (A + B)</span></span> · ln <span class="fr"><span>B (A + v)</span><span>A (B − v)</span></span> = t</div>
+
+    <h3>5 · Isolar a velocidade e integrar a posição</h3>
+    <p>Chamando k = σ(A + B)/m e isolando v, chega-se às equações (5) e (6) do artigo <cite class="ref" data-ref="hernandezgomez2013">[1]</cite>:</p>
+    <div class="eq">v(t) = <span class="fr"><span>A B (1 − e<sup>−kt</sup>)</span><span>A + B e<sup>−kt</sup></span></span></div>
+    <div class="eq">x(t) = <span class="fr"><span>A</span><span>k</span></span> ln <span class="fr"><span>A + B e<sup>−kt</sup></span><span>A + B</span></span> + <span class="fr"><span>B</span><span>k</span></span> ln <span class="fr"><span>A e<sup>kt</sup> + B</span><span>A + B</span></span></div>
+    <p>Quando t → ∞, e<sup>−kt</sup> → 0 e v → B: a raiz positiva <b>é a velocidade terminal</b>. Na largada, v = 0 e a aceleração é F₀/m.</p>
+
+    <h3>6 · Os números de Bolt</h3>
+    <p>Com m = 86 kg, F₀ = 815,8 N, γ = 59,7 kg/s e σ = 0,6 kg/m, os valores usados nesta página:</p>
+    <div class="scroll"><table class="apt"><tbody>
+      <tr><td>B (velocidade terminal)</td><td id="ap-B"></td></tr>
+      <tr><td>A</td><td id="ap-A"></td></tr>
+      <tr><td>k = σ(A + B)/m</td><td id="ap-k"></td></tr>
+      <tr><td>F₀/m (aceleração na largada)</td><td id="ap-a0"></td></tr>
+      <tr><td>Tempo para 100 m (+ 0,142 s de reação)</td><td id="ap-T"></td></tr>
+    </tbody></table></div>
+    <p>Os valores ajustados no artigo são A = 110,0 m/s, B = 12,2 m/s e k = 0,9 s⁻¹, próximos destes <cite class="ref" data-ref="hernandezgomez2013">[1]</cite>. As relações de volta são σ = km/(A + B), γ = km(A − B)/(A + B) e F₀ = σAB = kmAB/(A + B).</p>
+    <p class="nota">Na versão do artigo que consultamos, a expressão de F₀ aparece com 2(A + B) no denominador. A fatoração do passo 3 dá F₀ = σAB, sem o fator 2, e é essa forma que reproduz os 815,8 N da tabela.</p>
+
+    <h3>7 · Conferência: fórmula exata × integração numérica</h3>
+    <p>As animações desta página não usam a fórmula; elas integram a equação passo a passo (método de Euler, Δt = 1 ms): v<sub>n+1</sub> = v<sub>n</sub> + Δt·(F₀ − γv<sub>n</sub> − σv<sub>n</sub>²)/m. A tabela compara os dois caminhos, com t contado a partir do início do movimento:</p>
+    <div class="scroll"><table class="apt"><thead><tr><th>t (s)</th><th>v exata (m/s)</th><th>v numérica (m/s)</th><th>x exata (m)</th><th>x numérica (m)</th></tr></thead><tbody id="ap-tab"></tbody></table></div>
+    <p class="nota">As diferenças ficam em centésimos de metro: o método numérico basta, e é ele que permite mudar o atrito, o vento ou a força no Laboratório, casos em que a fórmula fechada deixa de valer.</p>
+    <p><a href="#conceitos">↑ voltar aos conceitos</a></p>
+  </div>
+</aside>
 
 <script>
 {
@@ -488,12 +633,12 @@ const SPL=[1.89,2.88,3.78,4.64,5.47,6.29,7.10,7.92,8.75,9.58];
 const SPV=SPL.map((t,i)=>{const t0=i?SPL[i-1]:0.146;return[(t+t0)/2,10/(t-t0)]});
 function sim(p){
   const dt=0.001,Fh=Math.min(p.F0,p.mu*p.m*G),wr=p.wind-0.9,S=[];
-  let t=0,x=0,u=0,W=0,Wd=0,Wl=0,Wa=0,k=0,T=null;
+  let t=0,x=0,u=0,W=0,Wd=0,Wl=0,Wa=0,k=0,T=null,cyc=0;
   while(t<150){
     let a=0,Dl=0,Dq=0,F=0;
     if(t>=RT){const r=u-wr;Dl=p.gam*u;Dq=p.sig*r*Math.abs(r);F=Fh;a=(F-Dl-Dq)/p.m}
-    if(k%5===0&&t<=12.6)S.push({t,x,u,a,F,Dl,Dq,P:p.m*a*u,Pm:F*u,Pl:Dl*u,Pa:Dq*u,W,K:.5*p.m*u*u,Wd,Wl,Wa});
-    if(t>=RT){W+=F*u*dt;Wd+=(Dl+Dq)*u*dt;Wl+=Dl*u*dt;Wa+=Dq*u*dt;u=Math.max(0,u+a*dt);x+=u*dt}
+    if(k%5===0&&t<=12.6)S.push({t,x,u,a,F,Dl,Dq,P:p.m*a*u,Pm:F*u,Pl:Dl*u,Pa:Dq*u,W,K:.5*p.m*u*u,Wd,Wl,Wa,cyc});
+    if(t>=RT){const kk=Math.min(1,u/12.2);cyc+=Math.max(u/(0.9+4.7*kk),1.9)*dt;W+=F*u*dt;Wd+=(Dl+Dq)*u*dt;Wl+=Dl*u*dt;Wa+=Dq*u*dt;u=Math.max(0,u+a*dt);x+=u*dt}
     t+=dt;k++;if(x>=100){T=t;break}
   }
   const last=S[S.length-1];if(T&&T<=12.6)S.push({...last,t:T,x:100});
@@ -623,21 +768,150 @@ function readouts(){
     $('r-pw').textContent=`${fmt(s.Pm/1000,1)} kW entregues: ${fmt(pu,0)}% acelera · ${fmt(pl,0)}% resistência interna · ${fmt(pa,0)}% ar`}
   else{['m-pu','m-pl','m-pa'].forEach(i=>$(i).style.width=0);$('r-pw').textContent='aguardando a largada'}
   $('scrub').value=now;
+  document.querySelectorAll('.mini .mt').forEach(e=>e.textContent=fmt(now,2)+' s');
 }
-function draw(){drawTrack();drawFBD();drawCharts();readouts()}
+// ---------- músculos da perna (esquema didático) ----------
+const MUS=[
+ {id:'glu',nome:'Glúteo máximo',lado:'e',fn:'estende o quadril'},
+ {id:'ham',nome:'Isquiotibiais',lado:'e',fn:'freiam a perna e puxam o pé para trás'},
+ {id:'tri',nome:'Panturrilha (gastrocnêmio e sóleo)',lado:'e',fn:'impulsiona o pé no fim do apoio'},
+ {id:'flx',nome:'Flexores do quadril (iliopsoas e reto femoral)',lado:'d',fn:'levam a coxa à frente'},
+ {id:'qua',nome:'Quadríceps (vastos)',lado:'d',fn:'sustentam o joelho no contato'},
+ {id:'tib',nome:'Tibial anterior',lado:'d',fn:'levanta a ponta do pé'}];
+const cd=(a,b)=>{let d=Math.abs(a-b)%1;return Math.min(d,1-d)};
+const bump=(f,c,w)=>Math.exp(-.5*(cd(f,c)/w)**2);
+function gait(s){
+  const k=Math.min(1,s.u/12.2),ds=.36-.16*k,f=((s.cyc%1)+1)%1,on=s.t>=RT;
+  const A=on?.5+.5*k:0,push=1+.35*(1-k);
+  const act={
+    glu:Math.min(1,A*(bump(f,-.02,.07)+.6*push*bump(f,ds*.35,ds*.3))),
+    ham:Math.min(1,A*((.7+.3*k)*bump(f,.92,.06)+.6*bump(f,.03,.05))),
+    qua:Math.min(1,A*(.7*bump(f,.97,.05)+.9*push*bump(f,ds*.3,ds*.3))),
+    flx:Math.min(1,A*(bump(f,ds+.18,.09)+.3*bump(f,ds*.6,.05))),
+    tri:Math.min(1,A*(push*bump(f,ds*.7,ds*.25)+.5*bump(f,.96,.04))),
+    tib:Math.min(1,A*(.8*bump(f,ds+.08,.05)+.6*bump(f,.93,.04)))};
+  const kf=(arr,x)=>{for(let i=1;i<arr.length;i++)if(x<=arr[i][0]){const[a0,b0]=arr[i-1],[a1,b1]=arr[i],q=(x-a0)/(a1-a0||1);return b0+(b1-b0)*(1-Math.cos(Math.PI*q))/2}return arr[arr.length-1][1]};
+  let hip,knee,ank,fase;
+  if(!on){hip=35;knee=70;ank=10;fase='nos blocos'}
+  else if(f<ds){const r=f/ds;hip=kf([[0,25],[.5,8],[1,-12]],r);knee=kf([[0,18],[.35,32],[1,14]],r);ank=kf([[0,0],[.45,14],[1,-30]],r);fase='Apoio: pé no chão'}
+  else{const q=(f-ds)/(1-ds);hip=kf([[0,-12],[.2,-2],[.55,40+12*k],[.8,48],[1,25]],q);knee=kf([[0,20],[.35,60+60*k],[.65,70],[.88,22],[1,18]],q);ank=kf([[0,-30],[.35,5],[1,0]],q);fase=q<.5?'Balanço inicial: coxa vai à frente':'Balanço final: prepara o contato'}
+  return{act,hip,knee,ank,fase,f,ds,k}
+}
+let HEAT=null;
+function heatData(){HEAT=base.S.map(s=>gait(s).act)}
+function drawLeg(){
+  const c=$('leg');if(!c||!c.offsetParent)return;const[g,W,H]=setup(c);const s=at(base,now),G_=gait(s);
+  const ink=css('--ink'),mut=css('--mut'),line_=css('--line');
+  const S=Math.min(H*.36,W*.36),cx=W*.5,hy=H*.2,Lf=S,Lt=S*1.02,Lft=S*.42,rad=d=>d*Math.PI/180;
+  const th=rad(G_.hip),sh=th-rad(G_.knee),fa=sh+Math.PI/2+rad(G_.ank);
+  const v=(a)=>[Math.sin(a),Math.cos(a)],ad=(p,q,m=1)=>[p[0]+q[0]*m,p[1]+q[1]*m],nA=a=>[Math.cos(a),-Math.sin(a)];
+  const Hh=[cx,hy],d1=v(th),n1=nA(th),K=ad(Hh,d1,Lf),d2=v(sh),n2=nA(sh),A=ad(K,d2,Lt),df=v(fa),Tt=ad(A,df,Lft*.78),C=ad(ad(A,df,-Lft*.22),d2,Lft*.12);
+  const P=(x,y)=>[cx+x*S,hy+y*S];
+  const PA=P(.24,-.30),PP=P(-.30,-.24),IS=P(-.12,.10),LU=P(.02,-.42);
+  // chão quando apoia
+  const gy=Math.max(Tt[1],C[1],A[1])+6;
+  if(s.t>=RT&&G_.f<G_.ds){g.strokeStyle=line_;g.lineWidth=2;g.beginPath();g.moveTo(cx-S*1.2,gy);g.lineTo(cx+S*1.2,gy);g.stroke();
+    g.fillStyle=css('--s1');g.font='600 13px "Source Sans 3",sans-serif';g.textAlign='center';g.fillText('atrito do chão empurra o pé →',Tt[0]+10,gy+18)}
+  // pele
+  g.strokeStyle='rgba(150,150,150,.16)';g.lineCap='round';g.lineJoin='round';
+  g.lineWidth=S*.42;g.beginPath();g.moveTo(...ad(Hh,d1,S*.1));g.lineTo(...ad(K,d1,-S*.08));g.stroke();
+  g.lineWidth=S*.28;g.beginPath();g.moveTo(...ad(K,d2,S*.05));g.lineTo(...ad(A,d2,-S*.12));g.stroke();
+  g.lineWidth=S*.14;g.beginPath();g.moveTo(...C);g.lineTo(...Tt);g.stroke();
+  g.fillStyle='rgba(150,150,150,.16)';g.beginPath();g.ellipse(cx-S*.12,hy-S*.08,S*.36,S*.3,0,0,7);g.fill();
+  // ossos
+  const bone='#efe6d2',bl='#8a7f6a';
+  const bar=(p,q,w)=>{g.lineWidth=w+3;g.strokeStyle=bl;g.beginPath();g.moveTo(...p);g.lineTo(...q);g.stroke();g.lineWidth=w;g.strokeStyle=bone;g.beginPath();g.moveTo(...p);g.lineTo(...q);g.stroke()};
+  g.fillStyle=bone;g.strokeStyle=bl;g.lineWidth=2;g.beginPath();g.moveTo(...LU);g.quadraticCurveTo(...P(.28,-.5),...PA);g.lineTo(...P(.14,-.05));g.lineTo(...P(.04,.12));g.lineTo(...IS);g.lineTo(...P(-.24,-.02));g.quadraticCurveTo(...P(-.36,-.2),...PP);g.quadraticCurveTo(...P(-.2,-.48),...LU);g.closePath();g.fill();g.stroke();
+  bar(ad(A,d2,-Lt*.95),ad(A,n2,-S*.035),S*.025);// fíbula
+  bar(Hh,K,S*.075);bar(K,A,S*.065);
+  g.fillStyle=bone;g.strokeStyle=bl;g.beginPath();g.arc(...Hh,S*.075,0,7);g.fill();g.stroke();
+  g.beginPath();g.moveTo(...C);g.lineTo(...ad(A,n2,S*.03));g.lineTo(...Tt);g.lineTo(...ad(Tt,df,-Lft*.25));g.closePath();g.fill();g.stroke();
+  const Pt=ad(ad(K,n1,S*.075),d1,-S*.02);
+  // músculos
+  const mix=a=>{const r0=[214,170,160],r1=[192,48,43],q=a;return`rgb(${r0.map((v,i)=>Math.round(v+(r1[i]-v)*q)).join(',')})`};
+  const belly=(p0,p1,w,side,t0,t1,a,id)=>{const q0=[p0[0]+(p1[0]-p0[0])*t0,p0[1]+(p1[1]-p0[1])*t0],q1=[p0[0]+(p1[0]-p0[0])*t1,p0[1]+(p1[1]-p0[1])*t1];
+    const dx=q1[0]-q0[0],dy=q1[1]-q0[1],L=Math.hypot(dx,dy)||1,nx=-dy/L,ny=dx/L,ww=w*(1+.3*a),m=[(q0[0]+q1[0])/2+nx*side*ww*.35,(q0[1]+q1[1])/2+ny*side*ww*.35];
+    g.strokeStyle='#9b6a60';g.lineWidth=2.5;g.beginPath();g.moveTo(...p0);g.lineTo(...q0);g.moveTo(...q1);g.lineTo(...p1);g.stroke();
+    g.fillStyle=mix(a);g.strokeStyle='#7a2e26';g.lineWidth=1.5;g.beginPath();g.moveTo(...q0);g.quadraticCurveTo(m[0]+nx*ww,m[1]+ny*ww,...q1);g.quadraticCurveTo(m[0]-nx*ww,m[1]-ny*ww,...q0);g.closePath();g.fill();g.stroke();
+    CEN[id]=CEN[id]||m};
+  const CEN={},a=G_.act;
+  const post=(p)=>p;
+  // posteriores (sinal do lado depende da orientação; usa n do osso)
+  const back1=ad(Hh,n1,-1),fwd1=ad(Hh,n1,1);
+  const sideOf=(p0,p1,n)=>{const dx=p1[0]-p0[0],dy=p1[1]-p0[1];const nx=-dy,ny=dx;return Math.sign(nx*n[0]+ny*n[1])||1};
+  let p0=PP,p1=ad(ad(Hh,d1,Lf*.3),n1,-S*.07);belly(p0,p1,S*.13,sideOf(p0,p1,[-n1[0],-n1[1]]),.02,.85,a.glu,'glu');
+  p0=IS;p1=ad(ad(K,d2,Lt*.1),n2,-S*.06);belly(p0,p1,S*.1,sideOf(p0,p1,[-n1[0],-n1[1]]),.08,.82,a.ham,'ham');
+  p0=ad(ad(K,d1,-S*.05),n1,-S*.06);p1=C;belly(p0,p1,S*.1,sideOf(p0,p1,[-n2[0],-n2[1]]),.04,.52,a.tri,'tri');
+  p0=ad(ad(K,d2,Lt*.22),n2,-S*.03);belly(p0,C,S*.06,sideOf(p0,C,[-n2[0],-n2[1]]),.05,.68,a.tri,'sol');
+  p0=ad(ad(Hh,d1,Lf*.2),n1,S*.03);belly(p0,Pt,S*.11,sideOf(p0,Pt,n1),.0,.88,a.qua,'qua');
+  g.strokeStyle='#9b6a60';g.lineWidth=3;g.beginPath();g.moveTo(...Pt);g.lineTo(...ad(ad(K,d2,Lt*.12),n2,S*.04));g.stroke();
+  p0=PA;belly(p0,Pt,S*.06,sideOf(p0,Pt,n1),.06,.86,a.flx,'flx');
+  p0=LU;p1=ad(ad(Hh,d1,Lf*.12),n1,-S*.01);belly(p0,p1,S*.05,sideOf(p0,p1,n1),.05,.9,a.flx,'flx2');
+  p0=ad(ad(K,d2,Lt*.12),n2,S*.05);p1=ad(A,df,Lft*.35);belly(p0,p1,S*.06,sideOf(p0,p1,n2),.02,.62,a.tib,'tib');
+  g.fillStyle=bone;g.strokeStyle=bl;g.lineWidth=1.5;g.beginPath();g.ellipse(...Pt,S*.035,S*.05,-th,0,7);g.fill();g.stroke();
+  [K,A].forEach(p=>{g.fillStyle=ink;g.beginPath();g.arc(...p,3,0,7);g.fill()});
+  // rótulos com linhas de chamada
+  g.font='600 13px "Source Sans 3",sans-serif';const lab=W>=470;
+  MUS.forEach((m,i)=>{const pt=CEN[m.id];if(!pt)return;const left=m.lado==='e',j=left?['glu','ham','tri'].indexOf(m.id):['flx','qua','tib'].indexOf(m.id);
+    const SH={glu:'Glúteo',ham:'Isquiotib.',tri:'Panturrilha',flx:'Flexores',qua:'Quadríceps',tib:'Tibial ant.'};const ly=H*.18+j*H*.27,lx=left?8:W-8,txt=lab?m.nome.replace(/ \(.*\)/,''):SH[m.id];if(!lab)g.font='600 11px "Source Sans 3",sans-serif';
+    g.strokeStyle=mut;g.lineWidth=1;g.beginPath();g.moveTo(lx+(left?1:-1)*(g.measureText(txt).width+6),ly-4);g.lineTo(...pt);g.stroke();
+    g.fillStyle=ink;g.beginPath();g.arc(...pt,2.5,0,7);g.fill();
+    g.textAlign=left?'left':'right';g.fillStyle=ink;g.fillText(txt,lx,ly);g.fillStyle=mut;g.fillText(fmt(G_.act[m.id]*100,0)+'%',lx,ly+15)});
+  g.textAlign='left';g.fillStyle=mut;g.fillText(lab?'esquema didático · vista lateral · como numa esteira':'esquema didático',8,H-10);
+  // painel lateral
+  $('m-fase').textContent=G_.fase;
+  $('m-corrida').textContent=s.t<RT?'Esperando o tiro de largada.':s.x>=100?'Linha de chegada.':s.u<9?`Aceleração (v = ${fmt(s.u,1)} m/s): contatos mais longos; glúteo, quadríceps e panturrilha empurram o chão para trás.`:`Perto da velocidade máxima (v = ${fmt(s.u,1)} m/s): contatos curtos; os isquiotibiais trabalham forte no fim do balanço.`;
+  MUS.forEach(m=>{const r=$('mb-'+m.id);if(r){r.querySelector('i').style.width=(G_.act[m.id]*100)+'%';r.querySelector('b').textContent=fmt(G_.act[m.id]*100,0)+'%'}});
+  $('m-cyc').textContent=fmt(Math.floor(s.cyc),0);
+}
+function drawHeat(){
+  const c=$('c-heat');if(!c||!c.offsetParent)return;const[g,W,H]=setup(c);if(!HEAT)heatData();
+  const L=W<520?92:170,R=8,T=4,B=22,rh=(H-T-B)/MUS.length,px=t=>L+(W-L-R)*t/XMAX,ink=css('--ink'),mut=css('--mut'),card=css('--card');
+  g.font=(W<520?'600 11px':'600 13px')+' "Source Sans 3",sans-serif';
+  MUS.forEach((m,i)=>{const y=T+i*rh;g.fillStyle=ink;g.textAlign='right';g.fillText(W<520?m.nome.split(' ')[0]:m.nome.replace(/ \(.*\)/,''),L-8,y+rh/2+4);
+    g.fillStyle=card;g.fillRect(L,y+1,W-L-R,rh-2);
+    base.S.forEach((s,j)=>{const a=HEAT[j][m.id];if(a<.06)return;g.fillStyle=`rgba(192,48,43,${a.toFixed(2)})`;g.fillRect(px(s.t),y+1,Math.max(1,px(.005)-px(0)+.6),rh-2)})});
+  g.fillStyle=mut;g.textAlign='center';for(let t=0;t<=XMAX;t+=2)g.fillText(t+' s',px(t),H-5);
+  if(now<=XMAX){g.strokeStyle=ink;g.lineWidth=2;g.beginPath();g.moveTo(px(now),T);g.lineTo(px(now),H-B);g.stroke()}
+}
+function drawDonut(){
+  const c=$('c-donut');if(!c||!c.offsetParent)return;const[g,W,H]=setup(c);const s=at(base,now);
+  const R=Math.min(W,H)/2-6,r=R*.6,cx=W/2,cy=H/2,tot=s.W,parts=[[s.K,'#00b894','cinética'],[s.Wl,'#e76624','resistência interna'],[s.Wa,'#6a4ce2','ar']];
+  g.fillStyle=css('--line');g.beginPath();g.arc(cx,cy,R,0,7);g.arc(cx,cy,r,0,7,true);g.fill();
+  if(tot>1){let a0=-Math.PI/2;parts.forEach(([v,col])=>{const a1=a0+v/tot*2*Math.PI;g.fillStyle=col;g.beginPath();g.arc(cx,cy,R,a0,a1);g.arc(cx,cy,r,a1,a0,true);g.closePath();g.fill();
+    g.strokeStyle=css('--card');g.lineWidth=2;g.beginPath();g.moveTo(cx+Math.cos(a0)*r,cy+Math.sin(a0)*r);g.lineTo(cx+Math.cos(a0)*R,cy+Math.sin(a0)*R);g.stroke();a0=a1})}
+  g.fillStyle=css('--ink');g.textAlign='center';g.font='700 30px "Barlow Condensed",sans-serif';g.fillText(fmt(tot/1000,1)+' kJ',cx,cy+4);
+  g.font='600 13px "Source Sans 3",sans-serif';g.fillStyle=css('--mut');g.fillText('até '+fmt(now,2)+' s',cx,cy+24);
+  $('donut-txt').textContent=tot>1?`Agora: cinética ${fmt(s.K/tot*100,1)}% · resistência interna ${fmt(s.Wl/tot*100,1)}% · ar ${fmt(s.Wa/tot*100,1)}%`:'Aguardando a largada.';
+}
+// ---------- vistas em abas separadas, sincronizadas ----------
+let bc=null;try{bc=new BroadcastChannel('bolt-958')}catch(e){}
+let remote=false;
+function send(o){if(bc&&!remote)try{bc.postMessage(o)}catch(e){}}
+function vista(){const h=location.hash.slice(1),b=document.body;b.classList.remove('vista','v-corrida','v-graficos');
+  if(h==='vista-corrida'||h==='vista-graficos'){b.classList.add('vista',h==='vista-corrida'?'v-corrida':'v-graficos');$('vistatxt').textContent=h==='vista-corrida'?'Vista: corrida e músculos':'Vista: gráficos de potência, perdas e movimento';window.scrollTo(0,0)}
+  requestAnimationFrame(draw)}
+window.addEventListener('hashchange',vista);
+
+function draw(){if(!document.body.classList.contains('v-graficos')){drawTrack();drawFBD();drawLeg()}if(!document.body.classList.contains('v-corrida')){drawCharts();drawDonut()}drawHeat();readouts()}
 let last=null;
-function loop(ts){if(play){if(last!==null)now=Math.min(XMAX,now+(ts-last)/1000*spd);if(now>=XMAX){play=false;$('play').textContent='▶ Correr'}}last=ts;draw();if(play)requestAnimationFrame(loop);else last=null}
-function go(){if(now>=XMAX)now=0;play=true;$('play').textContent='❚❚ Pausar';requestAnimationFrame(loop)}
-function stop(){play=false;$('play').textContent='▶ Correr'}
+function loop(ts){if(play){if(last!==null)now=Math.min(XMAX,now+(ts-last)/1000*spd);send({now});if(now>=XMAX){play=false;labels()}}last=ts;draw();if(play)requestAnimationFrame(loop);else last=null}
+function labels(){const t=play?'❚❚ Pausar':'▶ Correr';$('play').textContent=t;document.querySelectorAll('[data-act=play]').forEach(b=>b.textContent=t)}
+function go(){if(now>=XMAX)now=0;play=true;send({now,start:1});labels();requestAnimationFrame(loop)}
+function stop(){play=false;labels()}
 $('play').onclick=()=>play?stop():go();
 $('restart').onclick=()=>{now=0;go()};
-$('scrub').oninput=e=>{stop();now=+e.target.value;draw()};
-document.querySelectorAll('input[name=spd]').forEach(r=>r.onchange=()=>spd=+r.value);
+document.querySelectorAll('[data-act=play]').forEach(b=>b.onclick=()=>play?stop():go());
+document.querySelectorAll('[data-act=restart]').forEach(b=>b.onclick=()=>{stop();now=0;go()});
+$('scrub').oninput=e=>{stop();now=+e.target.value;send({now});draw()};
+function setSpd(v){spd=v;document.querySelectorAll('input[name=spd]').forEach(r=>r.checked=+r.value===v);document.querySelectorAll('[data-spd]').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.spd===v))}
+document.querySelectorAll('input[name=spd]').forEach(r=>r.onchange=()=>setSpd(+r.value));
+document.querySelectorAll('[data-spd]').forEach(b=>b.onclick=()=>setSpd(+b.dataset.spd));
 // hover nos gráficos
 document.querySelectorAll('.fig').forEach(f=>{
   const c=f.querySelector('canvas'),tip=f.querySelector('.tip'),id=c.id;
   f.onpointermove=e=>{const r=c.getBoundingClientRect(),xm=XM(c),t=(e.clientX-r.left-44)/(r.width-52)*xm;if(t<0||t>xm){tip.style.display='none';return}
-    stop();now=t;draw();const s=at(base,now),l=at(lab,now);let txt;
+    stop();now=t;send({now});draw();const s=at(base,now),l=at(lab,now);let txt;
     if(id==='c-f')txt=`F₀ ${fmt(s.F,0)} N · γv ${fmt(s.Dl,0)} · ar ${fmt(s.Dq,0)} · res. ${fmt(s.F-s.Dl-s.Dq,0)}`;
     else if(id==='c-e')txt=`${fmt(now,2)} s · trabalho ${fmt(s.W/1000,1)} kJ · cinética ${fmt(s.K/1000,2)} · interna ${fmt(s.Wl/1000,1)} · ar ${fmt(s.Wa/1000,1)}`;
     else if(id==='c-pw')txt=`${fmt(now,2)} s · total ${fmt(s.Pm,0)} W · acelera ${fmt(Math.max(0,s.P),0)} · interna ${fmt(s.Pl,0)} · ar ${fmt(s.Pa,0)}`;
@@ -659,7 +933,7 @@ function labUpdate(){
   const av=p.mu*p.m*G;$('lab-bar').style.width=Math.min(100,av/p.F0*50)+'%';$('lab-bar').style.background=av<p.F0?css('--s2'):css('--s1');
   $('lab-fr').textContent=`Disponível μ·m·g = ${fmt(av,0)} N · exigido F₀ = ${fmt(p.F0,0)} N (μ mínimo ≈ ${fmt(p.F0/(p.m*G),2)}). A marca do meio da barra é o exigido.`;
   const w=$('lab-warn');w.hidden=!lab.lim;if(lab.lim)w.textContent=`O pé escorregaria: o chão só consegue empurrar ${fmt(av,0)} N. A aceleração inicial cai para ${fmt(av/p.m,1)} m/s² e a velocidade máxima para ${fmt(lab.S.reduce((a,b)=>Math.max(a,b.u),0),1)} m/s.`;
-  XMAX=Math.min(12,Math.max(10.2,(lab.T||13)+.3));$('scrub').max=XMAX;if(now>XMAX)now=XMAX;draw();
+  XMAX=Math.min(12,Math.max(10.2,(lab.T||13)+.3));$('scrub').max=XMAX;if(now>XMAX)now=XMAX;HEAT=null;send({lab:{mu:IN.mu.value,wind:IN.wind.value,F0:IN.F0.value,m:IN.m.value}});draw();
 }
 Object.values(IN).forEach(i=>i.oninput=labUpdate);
 document.querySelectorAll('#surf button').forEach(b=>b.onclick=()=>{IN.mu.value=b.dataset.mu;labUpdate()});
@@ -677,11 +951,19 @@ document.querySelectorAll('cite.ref[data-ref]').forEach(c=>{const a=document.cre
    b.onclick=()=>{alts.querySelectorAll('button').forEach(x=>x.disabled=true);alts.children[q.c].classList.add('certa');if(j!==q.c)b.classList.add('errada');else ac++;rs++;
     const ex=document.createElement('div');ex.className='exp';ex.textContent=(j===q.c?'Correto. ':`Resposta: ${Lt[q.c]}. `)+q.exp;el.append(ex);at2()};alts.append(b)});box.append(el)});at2()}
  $('quiz-reset').onclick=monta;monta()}
+$('mbars').innerHTML=MUS.map(m=>`<div class="mbar" id="mb-${m.id}" title="${m.fn}"><span>${m.nome.replace(/ \(.*\)/,'')}</span><span class="tr"><i style="width:0"></i></span><b>0%</b></div>`).join('');
+if(bc)bc.onmessage=e=>{const d=e.data||{};remote=true;try{if(d.lab){IN.mu.value=d.lab.mu;IN.wind.value=d.lab.wind;IN.F0.value=d.lab.F0;IN.m.value=d.lab.m;labUpdate()}if(typeof d.now==='number'){if(play)stop();now=d.now;draw()}}finally{remote=false}};
+$('vistaback').onclick=e=>{e.preventDefault();history.replaceState(null,'',location.pathname+location.search);vista()};
 const ro=new ResizeObserver(()=>draw());ro.observe(document.body);
 matchMedia('(prefers-color-scheme: dark)').addEventListener('change',draw);
 new MutationObserver(draw).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});
-labUpdate();
-if(!matchMedia('(prefers-reduced-motion: reduce)').matches)setTimeout(go,600);
+{const{m,F0,gam:g,sig:sg}=BASE,R=Math.sqrt(g*g+4*sg*F0),B=(-g+R)/(2*sg),A=(g+R)/(2*sg),k=sg*(A+B)/m;
+ const ve=t=>A*B*(1-Math.exp(-k*t))/(A+B*Math.exp(-k*t)),xe=t=>(A/k)*Math.log((A+B*Math.exp(-k*t))/(A+B))+(B/k)*Math.log((A*Math.exp(k*t)+B)/(A+B));
+ let lo=5,hi=12;for(let i=0;i<60;i++){const md=(lo+hi)/2;xe(md)<100?lo=md:hi=md}
+ $('ap-B').textContent=fmt(B,3)+' m/s';$('ap-A').textContent=fmt(A,2)+' m/s';$('ap-k').textContent=fmt(k,4)+' s⁻¹';$('ap-a0').textContent=fmt(F0/m,2)+' m/s²';$('ap-T').textContent=fmt(lo,3)+' s + 0,142 s = '+fmt(lo+RT,2)+' s';
+ $('ap-tab').innerHTML=[1,2,3,5,9].map(t=>{const sN=at(base,t+RT);return`<tr><td>${fmt(t,0)}</td><td>${fmt(ve(t),3)}</td><td>${fmt(sN.u,3)}</td><td>${fmt(xe(t),2)}</td><td>${fmt(sN.x,2)}</td></tr>`}).join('')}
+vista();labUpdate();
+if(!document.body.classList.contains('vista')&&!matchMedia('(prefers-reduced-motion: reduce)').matches)setTimeout(go,600);
 }
 </script>
 </body>
